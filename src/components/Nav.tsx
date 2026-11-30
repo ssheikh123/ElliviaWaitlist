@@ -1,8 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Languages, Menu, X } from 'lucide-react'
 import { LogoMark } from './Logo.tsx'
-import { homeHref } from '../config.ts'
-import { goToSignup } from '../lib/goToSignup.ts'
+import { APP_STORE_URL, homeHref } from '../config.ts'
 import { useLang, withLang, type Lang } from '../i18n/lang.tsx'
 
 const NAV_LINKS = [
@@ -22,7 +21,7 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
       lang={target.lang}
       onClick={() => setLang(target.lang as Lang)}
       title={target.aria}
-      className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-[15px] font-bold text-ink ring-1 ring-ink/15 transition hover:bg-paper/80 ${className}`}
+      className={`inline-flex h-11 shrink-0 items-center gap-1 rounded-full px-2.5 text-[15px] sm:gap-1.5 sm:px-3 font-bold text-ink ring-1 ring-ink/15 transition hover:bg-paper/80 ${className}`}
     >
       <Languages className="size-[18px]" aria-hidden="true" />
       <span aria-hidden="true" className="sm:hidden">
@@ -37,7 +36,7 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
  * App Store icon, drawn inline so it renders on every device: a blue rounded
  * square with the white "A" made of crossed sticks.
  */
-function AppStoreIcon({ className = 'size-4' }: { className?: string }) {
+export function AppStoreIcon({ className = 'size-4' }: { className?: string }) {
   const gid = useId()
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
@@ -61,8 +60,10 @@ function AppStoreIcon({ className = 'size-4' }: { className?: string }) {
 export function LaunchPill({ className = '' }: { className?: string }) {
   const { t } = useLang()
   return (
-    <span
-      className={`shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-baby px-2.5 py-1 text-[12px] font-semibold text-ink ${className}`}
+    <a
+      href={APP_STORE_URL}
+      rel="noopener noreferrer"
+      className={`shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-baby px-2.5 py-1 text-[13px] font-bold text-ink transition hover:bg-baby-2 ${className}`}
     >
       <span aria-hidden="true" className="inline-flex items-center gap-1">
         {t.nav.launchBefore}
@@ -70,7 +71,7 @@ export function LaunchPill({ className = '' }: { className?: string }) {
         {t.nav.launchAfter}
       </span>
       <span className="sr-only">{t.nav.launchSr}</span>
-    </span>
+    </a>
   )
 }
 
@@ -95,11 +96,11 @@ export function Nav() {
         <div className="flex min-w-0 items-center gap-4">
           <a
             href={withLang(homeHref, lang)}
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-xl text-ink sm:gap-3"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl text-ink sm:gap-3"
             aria-label={t.nav.home}
           >
-            <LogoMark className="size-12 sm:size-16" />
-            <span className="font-display text-[27px] tracking-[-0.005em] sm:text-[33px]" aria-hidden="true">
+            <LogoMark className="size-11 sm:size-16" />
+            <span className="font-display text-[27px] text-brand sm:text-[38px]" aria-hidden="true">
               Ellivia
             </span>
           </a>
@@ -131,11 +132,8 @@ export function Nav() {
             <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
           </button>
           <a
-            href="#join"
-            onClick={(e) => {
-              setOpen(false)
-              goToSignup(e)
-            }}
+            href={APP_STORE_URL}
+            rel="noopener noreferrer"
             className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-4 text-[15px] font-bold text-white transition hover:bg-ink-2 active:scale-[0.98] sm:h-12 sm:px-5 sm:text-[16px]"
           >
             <span className="sm:hidden">{t.nav.joinShort}</span>

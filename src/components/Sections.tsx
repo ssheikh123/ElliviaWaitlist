@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
 import {
-  ArrowDown,
   ArrowRight,
   BadgeCheck,
   BellRing,
@@ -16,15 +15,13 @@ import {
   ScanLine,
   ShieldCheck,
   Signpost,
-  X,
   type LucideIcon,
 } from 'lucide-react'
-import { SignupForm } from './SignupForm.tsx'
-import { goToSignup } from '../lib/goToSignup.ts'
-import { LaunchPill } from './Nav.tsx'
+import { AppStoreIcon } from './Nav.tsx'
+import { LogoMark } from './Logo.tsx'
 import { HeroBill } from './HeroBill.tsx'
 import { Reveal, Words } from './Reveal.tsx'
-import { config, privacyHref } from '../config.ts'
+import { APP_STORE_URL, config, privacyHref } from '../config.ts'
 import { useLang, withLang } from '../i18n/lang.tsx'
 
 const H2 = 'text-balance text-[34px] leading-[1.08] tracking-[-0.01em] sm:text-[50px]'
@@ -55,8 +52,6 @@ export function Hero() {
               <span aria-hidden="true" className="size-2 rounded-full bg-success" />
               {t.hero.badge}
             </p>
-            {/* the nav hides this label on smaller screens, so show it here instead */}
-            <LaunchPill className="inline-flex py-2 text-[13px] md:hidden" />
           </div>
           {/* Words drift in one by one; the key replays it when the language changes. */}
           <h1 key={t.hero.titleA} id="hero-title" className="words-on-load mt-7 text-ink">
@@ -96,13 +91,13 @@ function JoinCta() {
     <div className="mt-10">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
         <a
-          href="#join"
-          onClick={goToSignup}
-          className="group inline-flex h-16 items-center gap-4 rounded-full bg-mint-2 pl-7 pr-2 text-[19px] font-bold text-ink shadow-paper ring-1 ring-ink/10 transition hover:-translate-y-0.5 hover:bg-mint-3 active:scale-[0.98]"
+          href={APP_STORE_URL}
+          rel="noopener noreferrer"
+          className="group inline-flex h-16 items-center gap-4 rounded-full bg-mint-2 pl-7 pr-2 text-[20px] font-bold text-ink shadow-paper ring-1 ring-ink/10 transition hover:-translate-y-0.5 hover:bg-mint-3 active:scale-[0.98]"
         >
           {t.hero.cta}
-          <span className="grid size-12 place-items-center rounded-full bg-ink text-white transition group-hover:translate-y-0.5">
-            <ArrowDown className="size-5" aria-hidden="true" />
+          <span className="grid size-12 place-items-center rounded-full bg-ink text-white transition group-hover:translate-x-0.5">
+            <ArrowRight className="size-5" aria-hidden="true" />
           </span>
         </a>
         <p className="-rotate-2 font-hand text-[26px] leading-none text-ink-2">{t.hero.hand}</p>
@@ -289,22 +284,15 @@ export function TrustPrivacy() {
               <p className="text-center text-[16px] font-bold">{t.trust.receiptTitle}</p>
               <p className="mt-0.5 text-center text-[13px] text-muted">{t.trust.receiptSub}</p>
               <dl className="mt-7 space-y-4 border-y-2 border-dashed border-line py-6 text-[15px]">
-                {t.trust.receipt.map((r, i) => {
-                  const ok = i === 0
-                  return (
-                    <div key={r.item} className="flex items-center gap-3">
-                      <dt className="flex min-w-0 flex-1 items-center gap-2.5">
-                        {ok ? (
-                          <Check className="size-4 shrink-0 text-success" strokeWidth={3} aria-hidden="true" />
-                        ) : (
-                          <X className="size-4 shrink-0 text-muted" strokeWidth={3} aria-hidden="true" />
-                        )}
-                        <span className="truncate">{r.item}</span>
-                      </dt>
-                      <dd className={`font-semibold ${ok ? 'text-success' : 'text-ink'}`}>{r.value}</dd>
-                    </div>
-                  )
-                })}
+                {t.trust.receipt.map((r) => (
+                  <div key={r.item} className="flex items-center gap-3">
+                    <dt className="flex min-w-0 flex-1 items-center gap-2.5">
+                      <Check className="size-4 shrink-0 text-success" strokeWidth={3} aria-hidden="true" />
+                      <span className="truncate">{r.item}</span>
+                    </dt>
+                    <dd className="font-bold text-success">{r.value}</dd>
+                  </div>
+                ))}
               </dl>
               <div className="mt-6 flex items-baseline justify-between text-[22px] font-extrabold">
                 <span>{t.trust.total}</span>
@@ -382,8 +370,9 @@ function FaqItem({ q, children }: { q: string; children: ReactNode }) {
 
 export function FinalCta() {
   const { t } = useLang()
+  const appStoreLabel = `${t.final.download}: Ellivia`
   return (
-    <section id="join" aria-labelledby="final-title" className="px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28">
+    <section id="get" aria-labelledby="final-title" className="px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28">
       <Reveal variant="stamp" className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[40px] bg-mint px-5 py-16 sm:px-12 sm:py-20 lg:px-16">
         <div aria-hidden="true" className="sky-grid absolute inset-0 opacity-70" />
         {/* postmark */}
@@ -404,8 +393,24 @@ export function FinalCta() {
             </h2>
             <p className="mx-auto mt-6 max-w-md text-lg leading-[1.7] text-ink lg:mx-0">{t.final.body}</p>
           </div>
-          <div className="rounded-3xl bg-paper p-6 text-left shadow-paper sm:p-8">
-            <SignupForm />
+          {/* A small App Store–style card for the app, with the download button. */}
+          <div className="mx-auto w-full max-w-md rounded-[32px] bg-paper p-7 text-left shadow-paper sm:p-9">
+            <div className="flex items-center gap-5">
+              <LogoMark className="size-24 shadow-soft" />
+              <div className="min-w-0">
+                <p className="font-display text-[34px] leading-none text-brand">Ellivia</p>
+                <p className="mt-2 text-[15px] font-semibold text-copy">{t.footer.tagline}</p>
+              </div>
+            </div>
+            <a
+              href={APP_STORE_URL}
+              rel="noopener noreferrer"
+              aria-label={appStoreLabel}
+              className="mt-7 flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-ink px-6 text-[19px] font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-ink-2 active:scale-[0.98]"
+            >
+              <AppStoreIcon className="size-7" />
+              {t.final.download}
+            </a>
           </div>
         </div>
       </Reveal>

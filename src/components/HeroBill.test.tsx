@@ -15,7 +15,7 @@ async function openWithEllivia() {
 describe('HeroBill', () => {
   it('is clearly labelled as an example with its sources and limits', () => {
     render(<HeroBill />)
-    const caption = screen.getByText(/sample bill and concept app/i).closest('figcaption')!
+    const caption = screen.getByText(/sample bill and a simplified look at the app/i).closest('figcaption')!
     expect(caption).toHaveTextContent(/not copays/i)
     expect(caption).toHaveTextContent(/you must apply, and RUSH decides/i)
     expect(caption).toHaveTextContent(/nothing here is saved/i)

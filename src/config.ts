@@ -16,5 +16,8 @@ export const config = {
 
 export const isSignupConfigured = Boolean(config.functionUrl && config.publishableKey && config.turnstileSiteKey)
 
+/** Ellivia's App Store listing. */
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/ellivia/id6835652113'
+
 export const privacyHref = `${config.baseUrl}privacy/`
 export const homeHref = config.baseUrl

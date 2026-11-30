@@ -1,8 +1,16 @@
-# Ellivia waitlist
+# Ellivia website
 
-Prelaunch waitlist website for **Ellivia**, a free iOS app (planned for December 2026) that helps insured
-families explore hospital financial assistance. Built through Everyone Can Code Chicago's App Accelerator.
+Website for **Ellivia**, a free iPhone app that helps insured families explore hospital financial
+assistance. Built through Everyone Can Code Chicago's App Accelerator.
 Ellivia is independent and not affiliated with RUSH University Medical Center.
+
+**App Store:** https://apps.apple.com/us/app/ellivia/id6835652113 (set as `APP_STORE_URL` in `src/config.ts`)
+
+> **Waitlist status:** Ellivia has launched, so the site no longer shows the waitlist form. Every call to
+> action links to the App Store instead. The waitlist backend (Edge Function, database, Turnstile) and the
+> `SignupForm` component are still in the repo with their tests, and existing signups stay in Supabase.
+> To show the form again, render `<SignupForm />` in `FinalCta` (`src/components/Sections.tsx`) and restore
+> the Cloudflare and Supabase entries in the Content-Security-Policy in `index.html`.
 
 **Live site:** https://ssheikh123.github.io/ElliviaWaitlist/
 
