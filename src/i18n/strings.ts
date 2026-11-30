@@ -17,7 +17,7 @@ export const en = {
     privacy: {
       title: 'Privacy Policy · Ellivia',
       description:
-        'How the Ellivia iPhone app and the Ellivia website and waitlist handle your information. The app keeps everything on your iPhone and collects no data.',
+        'How the Ellivia iPhone app and the Ellivia website handle your information. The app keeps everything on your iPhone and collects no data.',
     },
   },
   skip: 'Skip to content',
@@ -206,7 +206,7 @@ export const es: Strings = {
     privacy: {
       title: 'Política de privacidad · Ellivia',
       description:
-        'Cómo la app Ellivia para iPhone y el sitio web y la lista de espera de Ellivia manejan su información. La app guarda todo en su iPhone y no recopila datos.',
+        'Cómo la app Ellivia para iPhone y el sitio web de Ellivia manejan su información. La app guarda todo en su iPhone y no recopila datos.',
     },
   },
   skip: 'Saltar al contenido',

@@ -82,6 +82,6 @@ describe('Spanish site', () => {
       'href',
       '/privacy/', // English matches jsdom's browser language, so no ?lang= is needed
     )
-    expect(screen.getByRole('heading', { name: 'Parte 2: El sitio web y la lista de espera de Ellivia' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Parte 2: El sitio web de Ellivia y la lista de espera cerrada' })).toBeInTheDocument()
   })
 })
