@@ -40,10 +40,11 @@ const handler = createHandler({
   hashSecret: Deno.env.get('RATE_LIMIT_SALT') || turnstileSecret,
   verifyTurnstile: (token, remoteIp, idempotencyKey) =>
     verifyTurnstileToken({ secret: turnstileSecret, token, remoteIp, allowedHostnames, idempotencyKey }),
-  joinWaitlist: async ({ email, name, referralSource, consentVersion, clientHash }) => {
-    const { data, error } = await getAdmin().rpc('waitlist_join_v3', {
+  joinWaitlist: async ({ email, name, heardFrom, referralSource, consentVersion, clientHash }) => {
+    const { data, error } = await getAdmin().rpc('waitlist_join_v4', {
       p_email: email,
       p_name: name,
+      p_heard_from: heardFrom,
       p_referral_source: referralSource,
       p_consent_version: consentVersion,
       p_client_hash: clientHash,

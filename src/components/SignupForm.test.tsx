@@ -41,6 +41,7 @@ async function fillNames(user: ReturnType<typeof userEvent.setup>) {
 async function fillValid(user: ReturnType<typeof userEvent.setup>) {
   await fillNames(user)
   await user.type(screen.getByLabelText('Email'), 'Jane@Example.com')
+  await user.click(screen.getByRole('radio', { name: 'University class' }))
   await user.click(screen.getByRole('checkbox'))
 }
 
@@ -61,7 +62,15 @@ describe('SignupForm', () => {
     expect(screen.queryByLabelText('First name')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Last name')).not.toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toHaveAttribute('type', 'email')
-    expect(screen.getByRole('checkbox', { name: /email me when ellivia launches/i })).not.toBeChecked()
+    expect(screen.getByRole('checkbox', { name: /email me updates about ellivia/i })).not.toBeChecked()
+    const heard = screen.getByRole('group', { name: 'Where did you hear about Ellivia?' })
+    expect(within(heard).getAllByRole('radio').map((r) => r.closest('label')!.textContent)).toEqual([
+      'Friends or family',
+      'University class',
+      'Facebook group',
+      'LinkedIn',
+    ])
+    expect(within(heard).getAllByRole('radio').every((r) => !(r as HTMLInputElement).checked)).toBe(true)
     expect(screen.getByTestId('turnstile')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /join the free waitlist/i })).toBeEnabled()
     expect(screen.getByRole('link', { name: /privacy policy/i })).toHaveAttribute('href', '/privacy/')
@@ -110,12 +119,33 @@ describe('SignupForm', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it('asks where the visitor heard about Ellivia before submitting', async () => {
+    const user = userEvent.setup()
+    render(<SignupForm />)
+    solveCaptcha()
+    await fillNames(user)
+    await user.type(screen.getByLabelText('Email'), 'jane@example.com')
+    await user.click(screen.getByRole('checkbox'))
+    await user.click(screen.getByRole('button', { name: /join/i }))
+
+    const group = screen.getByRole('group', { name: 'Where did you hear about Ellivia?' })
+    expect(group).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByRole('radio', { name: 'Friends or family' })).toHaveFocus()
+    expect(screen.getByText('Please choose where you heard about Ellivia.')).toBeInTheDocument()
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('radio', { name: 'LinkedIn' }))
+    expect(screen.queryByText('Please choose where you heard about Ellivia.')).not.toBeInTheDocument()
+    expect(group).toHaveAttribute('aria-invalid', 'false')
+  })
+
   it('requires consent before submitting', async () => {
     const user = userEvent.setup()
     render(<SignupForm />)
     solveCaptcha()
     await fillNames(user)
     await user.type(screen.getByLabelText('Email'), 'jane@example.com')
+    await user.click(screen.getByRole('radio', { name: 'Facebook group' }))
     await user.click(screen.getByRole('button', { name: /join/i }))
 
     expect(screen.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'true')
@@ -168,9 +198,8 @@ describe('SignupForm', () => {
     expect(within(success).getByRole('button', { name: /share ellivia|copy link/i })).toBeInTheDocument()
   })
 
-  it('sends the normalized email, consent, token and first-touch referral', async () => {
-    captureReferral('?ref=legal-council')
-    captureReferral('?ref=instagram') // later navigation must not overwrite
+  it('sends the normalized email, answer, consent and token, and no referral', async () => {
+    captureReferral('?ref=legal-council') // the site no longer records ?ref=, so nothing is sent
     fetchMock.mockResolvedValue(jsonResponse({ ok: true }))
     const user = userEvent.setup()
     render(<SignupForm />)
@@ -187,9 +216,10 @@ describe('SignupForm', () => {
     expect(JSON.parse(init!.body as string)).toEqual({
       name: "Jane O'Brien",
       email: 'jane@example.com',
+      heardFrom: 'university_class',
       consent: true,
       turnstileToken: 'tok-xyz',
-      referralSource: 'legal-council',
+      referralSource: null,
     })
   })
 

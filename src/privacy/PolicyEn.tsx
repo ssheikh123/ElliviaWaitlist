@@ -3,7 +3,7 @@
 import { homeHref, privacyHref } from '../config.ts'
 import { B, Contact, L, Part, PUBLIC_URL, Section } from './parts.tsx'
 
-export const PRIVACY_LAST_UPDATED_EN = 'November 29, 2026'
+export const PRIVACY_LAST_UPDATED_EN = 'November 30, 2026'
 
 export function PolicyEn() {
   return (
@@ -14,7 +14,7 @@ export function PolicyEn() {
       <p className="mt-3 text-muted">Effective date: {PRIVACY_LAST_UPDATED_EN}</p>
       <p className="mt-2 text-muted">
         Covers the Ellivia app for iPhone (version 1.0 and later), the Ellivia website at{' '}
-        <L href={homeHref}>ssheikh123.github.io/ElliviaWaitlist</L>, and the Ellivia waitlist, which is now closed.
+        <L href={homeHref}>ssheikh123.github.io/ElliviaWaitlist</L>, and the Ellivia waitlist.
       </p>
 
       <Section title="The short version">
@@ -44,10 +44,14 @@ export function PolicyEn() {
           <B>The Ellivia website</B>
         </p>
         <ul>
-          <li>The website doesn’t collect any information about you. It has no forms, accounts, cookies, analytics or tracking.</li>
           <li>
-            Our launch waitlist is closed. If you joined it, we use your name and email address only to tell you about
-            Ellivia’s launch. We never sell or share them, and you can ask us to delete them at any time.
+            The website collects nothing about you unless you choose to join the waitlist. It has no accounts, cookies,
+            analytics or tracking.
+          </li>
+          <li>
+            If you join the waitlist, we use your name and email address only to send you Ellivia updates, and your
+            answer to “Where did you hear about Ellivia?” only to see which outreach is working. We never sell or share
+            your information, and you can ask us to delete it at any time.
           </li>
         </ul>
         <p>The rest of this policy explains each of these points in detail.</p>
@@ -364,11 +368,12 @@ export function PolicyEn() {
         </Section>
       </Part>
 
-      <Part title="Part 2: The Ellivia website and the closed waitlist">
+      <Part title="Part 2: The Ellivia website and waitlist">
         <Section title="The website">
           <p>
-            The website tells you about Ellivia and links to the app on the App Store. It does not collect information
-            about you: there are no forms, accounts, cookies, analytics, advertising trackers or tracking pixels.
+            The website tells you about Ellivia and links to the app on the App Store. Apart from the waitlist form,
+            which you only fill in if you choose to, it does not collect information about you: there are no accounts,
+            cookies, analytics, advertising trackers or tracking pixels.
           </p>
           <ul>
             <li>
@@ -380,8 +385,9 @@ export function PolicyEn() {
               (for example, “?lang=es”). Nothing is stored on your device.
             </li>
             <li>
-              <B>Hosting.</B> The website is hosted on GitHub Pages. Like most online services, GitHub may keep standard
-              technical logs (such as IP addresses and request times) under its own privacy policy.
+              <B>Hosting.</B> The website is hosted on GitHub Pages, and our database and signup service are hosted by
+              Supabase. Like most online services, these providers may keep standard technical logs (such as IP
+              addresses and request times) under their own privacy policies.
             </li>
             <li>
               <B>App Store links.</B> Links to the App Store take you to Apple. What happens there is covered by{' '}
@@ -394,55 +400,70 @@ export function PolicyEn() {
           </p>
         </Section>
 
-        <Section title="The waitlist, now closed">
-          <p>
-            Before Ellivia launched, the website had a waitlist for launch updates. The waitlist is now closed and the
-            website no longer accepts signups. If you joined it, we have:
-          </p>
+        <Section title="What we collect when you join the waitlist">
           <ul>
             <li>your name</li>
             <li>your email address</li>
+            <li>
+              your answer to “Where did you hear about Ellivia?” (friends or family, a university class, a Facebook
+              group, or LinkedIn)
+            </li>
             <li>the date and time you joined</li>
             <li>
-              a record of your consent: the time you agreed to receive launch updates and which version of the consent
+              a record of your consent: the time you agreed to receive Ellivia updates and which version of the consent
               wording you saw
-            </li>
-            <li>
-              a short referral label (for example, “instagram” or “qr-flyer”) if you arrived through a link that
-              included one. It is not linked to any social media account.
             </li>
           </ul>
           <p>
-            While the waitlist was open, the signup form used Cloudflare Turnstile to tell people apart from automated
-            bots, and our signup service kept a one-way, keyed hash of each visitor’s IP address for about 24 hours to
-            limit abuse. We never stored IP addresses themselves, and those hashes have been deleted.
+            People who joined before Ellivia launched may also have a short referral label (for example, “instagram”
+            or “qr-flyer”) from the link they used. It is not linked to any social media account, and the website no
+            longer records these labels.
           </p>
+          <p>
+            We do <B>not</B> collect phone numbers, addresses, medical records, hospital bills, insurance details,
+            income or other financial information on the website.
+          </p>
+        </Section>
+
+        <Section title="Information processed for security">
+          <ul>
+            <li>
+              <B>Spam protection.</B> The waitlist form uses Cloudflare Turnstile to tell people apart from automated
+              bots. It only loads when you open the waitlist form. Turnstile processes information about your browser,
+              device and IP address under{' '}
+              <L href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare’s Turnstile privacy policy</L>.
+            </li>
+            <li>
+              <B>Rate limiting.</B> To prevent abuse, our signup service stores a one-way, keyed hash of your IP
+              address with a timestamp. We don’t store your IP address itself in our database.
+            </li>
+          </ul>
         </Section>
 
         <Section title="How we use waitlist information">
           <p>
-            We use your name and email address only to send you updates about Ellivia’s launch, such as the news that
-            the app is now available, and to address those messages to you. We do not sell, rent or share your name or
-            email address with anyone for marketing, and we don’t use them for advertising. Every launch email we send
-            will include a way to stop receiving further messages.
+            We use your name and email address only to send you updates about Ellivia and to address those messages to
+            you. We use your answer to “Where did you hear about Ellivia?” only to understand which outreach is
+            working. We do not sell, rent or share your information with anyone for marketing, and we don’t use it for
+            advertising. Every email we send will include a way to stop receiving further messages.
           </p>
           <p>
-            Your waitlist information is never connected to the Ellivia app. Being on the waitlist doesn’t give us any
+            Your waitlist information is never connected to the Ellivia app. Joining the waitlist doesn’t give us any
             access to what you do in the app, and using the app doesn’t tell us whether you are on the waitlist.
           </p>
         </Section>
 
         <Section title="Who we share waitlist information with">
           <p>
-            Waitlist information is stored by Supabase, which provides our database. While the waitlist was open,
-            Cloudflare checked signups for spam and GitHub hosted the website. These providers process information
-            only to provide their services. We do not share waitlist information with anyone else, unless the law
-            requires us to.
+            We share waitlist information only with the service providers that run the website for us: Supabase
+            (database and signup service), Cloudflare (spam protection) and GitHub (website hosting). They process it
+            only to provide those services. We do not share it with anyone else, unless the law requires us to.
           </p>
         </Section>
 
         <Section title="How waitlist information is stored and protected">
           <ul>
+            <li>Your information is sent over an encrypted HTTPS connection.</li>
             <li>It is stored in a Supabase-hosted PostgreSQL database located in the United States.</li>
             <li>
               The public website can’t read the waitlist, and only Ellivia’s project administrators can view it through
@@ -454,20 +475,19 @@ export function PolicyEn() {
 
         <Section title="How long we keep waitlist information">
           <p>
-            We keep your name and email address until we have finished sending launch updates, or until you ask us to
-            delete them, whichever comes first. After that, we delete the waitlist.
+            We keep your waitlist information until we stop sending Ellivia updates, or until you ask us to delete it,
+            whichever comes first.
           </p>
         </Section>
 
         <Section title="Your choices for the waitlist">
           <ul>
             <li>
-              <B>Stop emails:</B> use the link in any launch email, or email us.
+              <B>Stop emails:</B> use the link in any Ellivia email, or email us.
             </li>
             <li>
               <B>Withdraw consent and delete your information:</B> email <Contact /> from the address you signed up
-              with, so we can confirm it’s yours. We will remove your name and email address and confirm when it’s
-              done.
+              with, so we can confirm it’s yours. We will remove your information and confirm when it’s done.
             </li>
           </ul>
         </Section>

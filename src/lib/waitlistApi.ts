@@ -12,6 +12,7 @@ const KNOWN_ERRORS: ReadonlySet<string> = new Set<WaitlistErrorCode>([
   'invalid_email',
   'invalid_name',
   'consent_required',
+  'heard_from_required',
   'captcha_required',
   'captcha_failed',
   'captcha_expired',

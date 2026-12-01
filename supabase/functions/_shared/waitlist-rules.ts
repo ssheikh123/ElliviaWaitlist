@@ -4,7 +4,7 @@
  */
 
 /** Bump this whenever the consent wording on the signup form changes. */
-export const CONSENT_VERSION = '2026-11-10-name-email-launch-notify-v3'
+export const CONSENT_VERSION = '2026-11-30-name-email-updates-heard-from-v4'
 
 export const MAX_EMAIL_LENGTH = 254
 export const MAX_NAME_LENGTH = 120
@@ -23,6 +23,14 @@ export const KNOWN_REFERRALS = [
 
 export type KnownReferral = (typeof KNOWN_REFERRALS)[number]
 export type ReferralSource = KnownReferral | 'other'
+
+/** Answers to "Where did you hear about Ellivia?". The database accepts exactly these. */
+export const HEARD_FROM_OPTIONS = ['friends_family', 'university_class', 'facebook_group', 'linkedin'] as const
+export type HeardFrom = (typeof HEARD_FROM_OPTIONS)[number]
+
+export function isHeardFrom(value: unknown): value is HeardFrom {
+  return typeof value === 'string' && (HEARD_FROM_OPTIONS as readonly string[]).includes(value)
+}
 
 const REFERRAL_SLUG = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/
 
@@ -77,6 +85,7 @@ export type WaitlistErrorCode =
   | 'invalid_email'
   | 'invalid_name'
   | 'consent_required'
+  | 'heard_from_required'
   | 'captcha_required'
   | 'captcha_failed'
   | 'captcha_expired'
@@ -90,6 +99,7 @@ export type WaitlistResponse = { ok: true } | { ok: false; error: WaitlistErrorC
 export interface WaitlistRequestBody {
   name: string
   email: string
+  heardFrom: HeardFrom
   consent: boolean
   turnstileToken: string
   referralSource?: string | null

@@ -3,7 +3,7 @@ import { homeHref, privacyHref } from '../config.ts'
 import { withLang } from '../i18n/lang.tsx'
 import { B, Contact, L, Part, PUBLIC_URL, Section } from './parts.tsx'
 
-export const PRIVACY_LAST_UPDATED_ES = '29 de noviembre de 2026'
+export const PRIVACY_LAST_UPDATED_ES = '30 de noviembre de 2026'
 
 export function PolicyEs() {
   return (
@@ -14,8 +14,7 @@ export function PolicyEs() {
       <p className="mt-3 text-muted">Fecha de entrada en vigor: {PRIVACY_LAST_UPDATED_ES}</p>
       <p className="mt-2 text-muted">
         Se aplica a la app Ellivia para iPhone (versión 1.0 y posteriores), al sitio web de Ellivia en{' '}
-        <L href={withLang(homeHref, 'es')}>ssheikh123.github.io/ElliviaWaitlist</L> y a la lista de espera de Ellivia,
-        que ya está cerrada.
+        <L href={withLang(homeHref, 'es')}>ssheikh123.github.io/ElliviaWaitlist</L> y a la lista de espera de Ellivia.
       </p>
       <p className="mt-2 text-muted">
         Esta es una traducción al español de nuestra{' '}
@@ -53,11 +52,14 @@ export function PolicyEs() {
           <B>El sitio web de Ellivia</B>
         </p>
         <ul>
-          <li>El sitio web no recopila ninguna información sobre usted. No tiene formularios, cuentas, cookies, analíticas ni rastreo.</li>
           <li>
-            Nuestra lista de espera para el lanzamiento está cerrada. Si se unió, usamos su nombre y su correo
-            electrónico solo para avisarle sobre el lanzamiento de Ellivia. Nunca los vendemos ni los compartimos, y
-            puede pedirnos que los borremos en cualquier momento.
+            El sitio web no recopila nada sobre usted, a menos que decida unirse a la lista de espera. No tiene cuentas,
+            cookies, analíticas ni rastreo.
+          </li>
+          <li>
+            Si se une a la lista de espera, usamos su nombre y su correo electrónico solo para enviarle novedades de
+            Ellivia, y su respuesta a “¿Cómo se enteró de Ellivia?” solo para ver qué difusión está funcionando. Nunca
+            vendemos ni compartimos su información, y puede pedirnos que la borremos en cualquier momento.
           </li>
         </ul>
         <p>El resto de esta política explica cada uno de estos puntos en detalle.</p>
@@ -383,12 +385,12 @@ export function PolicyEs() {
         </Section>
       </Part>
 
-      <Part title="Parte 2: El sitio web de Ellivia y la lista de espera cerrada">
+      <Part title="Parte 2: El sitio web de Ellivia y la lista de espera">
         <Section title="El sitio web">
           <p>
-            El sitio web le informa sobre Ellivia y enlaza a la app en la App Store. No recopila información sobre
-            usted: no hay formularios, cuentas, cookies, analíticas, rastreadores publicitarios ni píxeles de
-            seguimiento.
+            El sitio web le informa sobre Ellivia y enlaza a la app en la App Store. Aparte del formulario de la lista
+            de espera, que solo llena si usted quiere, no recopila información sobre usted: no hay cuentas, cookies,
+            analíticas, rastreadores publicitarios ni píxeles de seguimiento.
           </p>
           <ul>
             <li>
@@ -401,9 +403,10 @@ export function PolicyEs() {
               (por ejemplo, “?lang=es”). No se guarda nada en su dispositivo.
             </li>
             <li>
-              <B>Alojamiento.</B> El sitio web está alojado en GitHub Pages. Como la mayoría de los servicios en línea,
-              GitHub puede guardar registros técnicos estándar (como direcciones IP y horas de las solicitudes) según su
-              propia política de privacidad.
+              <B>Alojamiento.</B> El sitio web está alojado en GitHub Pages, y nuestra base de datos y nuestro servicio
+              de registro están alojados en Supabase. Como la mayoría de los servicios en línea, estos proveedores
+              pueden guardar registros técnicos estándar (como direcciones IP y horas de las solicitudes) según sus
+              propias políticas de privacidad.
             </li>
             <li>
               <B>Enlaces a la App Store.</B> Los enlaces a la App Store le llevan a Apple. Lo que pase ahí está cubierto
@@ -416,57 +419,71 @@ export function PolicyEs() {
           </p>
         </Section>
 
-        <Section title="La lista de espera, ya cerrada">
-          <p>
-            Antes del lanzamiento de Ellivia, el sitio web tenía una lista de espera para recibir avisos del
-            lanzamiento. La lista de espera ya está cerrada y el sitio web ya no acepta registros. Si usted se unió,
-            tenemos:
-          </p>
+        <Section title="Qué recopilamos cuando se une a la lista de espera">
           <ul>
             <li>su nombre</li>
             <li>su correo electrónico</li>
+            <li>
+              su respuesta a “¿Cómo se enteró de Ellivia?” (amigos o familia, una clase universitaria, un grupo de
+              Facebook o LinkedIn)
+            </li>
             <li>la fecha y la hora en que se unió</li>
             <li>
-              un registro de su consentimiento: la hora en que aceptó recibir avisos del lanzamiento y qué versión del
+              un registro de su consentimiento: la hora en que aceptó recibir novedades de Ellivia y qué versión del
               texto de consentimiento vio
-            </li>
-            <li>
-              una etiqueta corta de referencia (por ejemplo, “instagram” o “qr-flyer”) si llegó a través de un enlace
-              que la incluía. No está vinculada a ninguna cuenta de redes sociales.
             </li>
           </ul>
           <p>
-            Mientras la lista de espera estuvo abierta, el formulario de registro usó Cloudflare Turnstile para
-            distinguir a las personas de los bots automatizados, y nuestro servicio de registro guardó un hash
-            unidireccional y con clave de la dirección IP de cada visitante durante unas 24 horas para evitar abusos.
-            Nunca guardamos las direcciones IP en sí, y esos hashes ya se borraron.
+            Las personas que se unieron antes del lanzamiento de Ellivia también pueden tener una etiqueta corta de
+            referencia (por ejemplo, “instagram” o “qr-flyer”) del enlace que usaron. No está vinculada a ninguna cuenta
+            de redes sociales, y el sitio web ya no registra estas etiquetas.
           </p>
+          <p>
+            <B>No</B> recopilamos números de teléfono, direcciones, expedientes médicos, facturas del hospital, datos
+            del seguro, ingresos ni otra información financiera en el sitio web.
+          </p>
+        </Section>
+
+        <Section title="Información que se procesa por seguridad">
+          <ul>
+            <li>
+              <B>Protección contra spam.</B> El formulario de la lista de espera usa Cloudflare Turnstile para distinguir
+              a las personas de los bots automatizados. Solo se carga cuando usted abre el formulario. Turnstile procesa
+              información sobre su navegador, su dispositivo y su dirección IP según la{' '}
+              <L href="https://www.cloudflare.com/turnstile-privacy-policy/">política de privacidad de Turnstile de Cloudflare</L>.
+            </li>
+            <li>
+              <B>Límite de intentos.</B> Para evitar abusos, nuestro servicio de registro guarda un hash unidireccional y
+              con clave de su dirección IP junto con la hora. No guardamos su dirección IP en sí en nuestra base de datos.
+            </li>
+          </ul>
         </Section>
 
         <Section title="Cómo usamos la información de la lista de espera">
           <p>
-            Usamos su nombre y su correo electrónico solo para enviarle avisos sobre el lanzamiento de Ellivia, como la
-            noticia de que la app ya está disponible, y para dirigirle esos mensajes. No vendemos, alquilamos ni
-            compartimos su nombre o su correo con nadie con fines de marketing, y no los usamos para publicidad. Cada
-            correo sobre el lanzamiento que enviemos incluirá una forma de dejar de recibir más mensajes.
+            Usamos su nombre y su correo electrónico solo para enviarle novedades sobre Ellivia y para dirigirle esos
+            mensajes. Usamos su respuesta a “¿Cómo se enteró de Ellivia?” solo para entender qué difusión está
+            funcionando. No vendemos, alquilamos ni compartimos su información con nadie con fines de marketing, y no la
+            usamos para publicidad. Cada correo que enviemos incluirá una forma de dejar de recibir más mensajes.
           </p>
           <p>
-            La información de la lista de espera nunca se conecta con la app Ellivia. Estar en la lista de espera no
+            La información de la lista de espera nunca se conecta con la app Ellivia. Unirse a la lista de espera no
             nos da acceso a lo que hace en la app, y usar la app no nos dice si usted está en la lista de espera.
           </p>
         </Section>
 
         <Section title="Con quién compartimos la información de la lista de espera">
           <p>
-            La información de la lista de espera la guarda Supabase, que nos proporciona la base de datos. Mientras la
-            lista estuvo abierta, Cloudflare revisó los registros para detectar spam y GitHub alojó el sitio web. Estos
-            proveedores procesan la información solo para prestar sus servicios. No compartimos la información de la
-            lista de espera con nadie más, a menos que la ley nos lo exija.
+            Compartimos la información de la lista de espera solo con los proveedores que operan el sitio web para
+            nosotros: Supabase (base de datos y servicio de registro), Cloudflare (protección contra spam) y GitHub
+            (alojamiento del sitio web). Ellos la procesan solo para prestar esos servicios. No la compartimos con nadie
+            más, a menos que la ley nos lo exija.
           </p>
         </Section>
 
         <Section title="Cómo se guarda y protege la información de la lista de espera">
           <ul>
+            <li>Su información se envía por una conexión HTTPS cifrada.</li>
             <li>Se guarda en una base de datos PostgreSQL alojada en Supabase y ubicada en los Estados Unidos.</li>
             <li>
               El sitio web público no puede leer la lista de espera, y solo los administradores del proyecto de Ellivia
@@ -481,20 +498,20 @@ export function PolicyEs() {
 
         <Section title="Cuánto tiempo guardamos la información de la lista de espera">
           <p>
-            Guardamos su nombre y su correo electrónico hasta que hayamos terminado de enviar los avisos del
-            lanzamiento, o hasta que nos pida borrarlos, lo que ocurra primero. Después, borramos la lista de espera.
+            Guardamos la información de la lista de espera hasta que dejemos de enviar novedades de Ellivia, o hasta que
+            nos pida borrarla, lo que ocurra primero.
           </p>
         </Section>
 
         <Section title="Sus opciones para la lista de espera">
           <ul>
             <li>
-              <B>Dejar de recibir correos:</B> use el enlace en cualquier correo sobre el lanzamiento, o escríbanos.
+              <B>Dejar de recibir correos:</B> use el enlace en cualquier correo de Ellivia, o escríbanos.
             </li>
             <li>
               <B>Retirar su consentimiento y borrar su información:</B> escriba a <Contact /> desde la dirección con la
-              que se registró, para que podamos confirmar que es suya. Eliminaremos su nombre y su correo electrónico y
-              le confirmaremos cuando esté hecho.
+              que se registró, para que podamos confirmar que es suya. Eliminaremos su información y le confirmaremos
+              cuando esté hecho.
             </li>
           </ul>
         </Section>

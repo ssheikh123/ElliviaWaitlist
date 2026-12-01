@@ -5,11 +5,13 @@
  */
 import {
   CONSENT_VERSION,
+  isHeardFrom,
   isValidEmail,
   isValidName,
   normalizeEmail,
   normalizeName,
   sanitizeReferral,
+  type HeardFrom,
   type ReferralSource,
   type WaitlistErrorCode,
 } from '../_shared/waitlist-rules.ts'
@@ -21,6 +23,7 @@ const MAX_TOKEN_LENGTH = 2048
 export interface JoinArgs {
   email: string
   name: string
+  heardFrom: HeardFrom
   referralSource: ReferralSource | null
   consentVersion: string
   clientHash: string
@@ -167,6 +170,9 @@ export function createHandler(deps: HandlerDeps) {
     const email = normalizeEmail(input.email)
     if (!isValidEmail(email)) return fail(origin, 400, 'invalid_email')
 
+    if (!isHeardFrom(input.heardFrom)) return fail(origin, 400, 'heard_from_required')
+    const heardFrom = input.heardFrom
+
     if (input.consent !== true) return fail(origin, 400, 'consent_required')
 
     const token = input.turnstileToken
@@ -189,7 +195,7 @@ export function createHandler(deps: HandlerDeps) {
 
     try {
       const clientHash = await hmacHex(`ellivia-rate-limit:${deps.hashSecret}`, ip ?? 'unknown')
-      const result = await deps.joinWaitlist({ email, name, referralSource, consentVersion: CONSENT_VERSION, clientHash })
+      const result = await deps.joinWaitlist({ email, name, heardFrom, referralSource, consentVersion: CONSENT_VERSION, clientHash })
       if (result === 'rate_limited') return fail(origin, 429, 'rate_limited')
       // Identical response whether the address was new or already present.
       return json(origin, 200, { ok: true })

@@ -218,6 +218,27 @@
   }
 }
 
+/* Download / waitlist switch: the dark pill slides across, the new card is dealt in
+   with a slight tilt, and the heading swaps with a quick blur. */
+.switch-pill {
+  transition: transform 0.5s var(--ease-glide);
+}
+.swap-panel:not([hidden]) {
+  animation: deal 0.55s var(--ease-glide) both;
+  transform-origin: 50% 0;
+}
+.swap-in {
+  animation: swap 0.5s var(--ease-glide) both;
+}
+@keyframes deal {
+  from { opacity: 0; transform: translateY(16px) rotate(-1.6deg) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes swap {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

@@ -1,4 +1,4 @@
-import type { WaitlistErrorCode } from '../../supabase/functions/_shared/waitlist-rules.ts'
+import type { HeardFrom, WaitlistErrorCode } from '../../supabase/functions/_shared/waitlist-rules.ts'
 
 type ErrorKey = WaitlistErrorCode | 'network_error'
 
@@ -136,6 +136,11 @@ export const en = {
     body: 'Free on the App Store. Scan your bill and see what help you may qualify for.',
     postmark: ['Now on', 'iOS'],
     download: 'Download on the App Store',
+    switchLabel: 'Download the app or join the waitlist',
+    modeDownload: 'Download the app',
+    modeWaitlist: 'Join the waitlist',
+    waitlistTitle: 'Join the Ellivia waitlist.',
+    waitlistBody: 'Not ready to download yet? Leave your name and email and we’ll send you Ellivia updates.',
   },
   form: {
     label: 'Join the Ellivia waitlist',
@@ -145,8 +150,15 @@ export const en = {
     emailPlaceholder: 'you@example.com',
     nameRequired: 'Please enter your name.',
     emailRequired: 'Please enter your email address.',
+    heardLabel: 'Where did you hear about Ellivia?',
+    heardOptions: {
+      friends_family: 'Friends or family',
+      university_class: 'University class',
+      facebook_group: 'Facebook group',
+      linkedin: 'LinkedIn',
+    } satisfies Record<HeardFrom, string> as Record<HeardFrom, string>,
     consent:
-      'Email me when Ellivia launches. My name and email will only be used for Ellivia launch updates, and I can ask to be removed at any time.',
+      'Email me updates about Ellivia. My name and email will only be used for Ellivia updates, and I can ask to be removed at any time.',
     privacy: 'Privacy Policy',
     captchaLoad:
       'The security check couldn’t load. Please disable content blockers for this page or try another browser.',
@@ -158,7 +170,7 @@ export const en = {
     hint: 'Free to join. Never upload bills or medical information here.',
     notConfigured: 'The waitlist form isn’t configured yet. Please check back soon.',
     successTitle: (name: string) => `You’re on the list, ${name}.`,
-    successBefore: 'We’ll send Ellivia launch updates to ',
+    successBefore: 'We’ll send Ellivia updates to ',
     successAfter:
       '. If this address was already on the waitlist, nothing changes and you won’t get duplicate messages.',
     shareAsk: 'Know someone who could use Ellivia?',
@@ -166,12 +178,13 @@ export const en = {
     copy: 'Copy link',
     copied: 'Link copied',
     copiedSr: 'Link copied to clipboard',
-    shareText: 'Ellivia is a free iOS app (coming soon) to help families explore hospital financial assistance.',
+    shareText: 'Ellivia is a free iPhone app that helps families explore hospital financial assistance.',
     errors: {
       invalid_request: 'Something about that request didn’t look right. Please refresh the page and try again.',
       invalid_email: 'Please enter a valid email address, like name@example.com.',
       invalid_name: 'Please enter your name using letters only.',
-      consent_required: 'Please check the box to confirm you’d like launch updates.',
+      consent_required: 'Please check the box to confirm you’d like Ellivia updates.',
+      heard_from_required: 'Please choose where you heard about Ellivia.',
       captcha_required: 'Please complete the quick security check below.',
       captcha_failed: 'The security check didn’t go through. Please try it again.',
       captcha_expired: 'The security check expired. Please complete it again.',
@@ -330,6 +343,11 @@ export const es: Strings = {
     body: 'Gratis en la App Store. Escanee su factura y vea para qué ayuda podría calificar.',
     postmark: ['Ya en', 'iOS'],
     download: 'Descargar en la App Store',
+    switchLabel: 'Descargar la app o unirse a la lista de espera',
+    modeDownload: 'Descargar la app',
+    modeWaitlist: 'Lista de espera',
+    waitlistTitle: 'Únase a la lista de espera de Ellivia.',
+    waitlistBody: '¿Aún no está listo para descargarla? Déjenos su nombre y correo y le enviaremos novedades de Ellivia.',
   },
   form: {
     label: 'Unirse a la lista de espera de Ellivia',
@@ -339,8 +357,15 @@ export const es: Strings = {
     emailPlaceholder: 'usted@ejemplo.com',
     nameRequired: 'Escriba su nombre.',
     emailRequired: 'Escriba su correo electrónico.',
+    heardLabel: '¿Cómo se enteró de Ellivia?',
+    heardOptions: {
+      friends_family: 'Amigos o familia',
+      university_class: 'Clase universitaria',
+      facebook_group: 'Grupo de Facebook',
+      linkedin: 'LinkedIn',
+    },
     consent:
-      'Envíenme un correo cuando Ellivia esté disponible. Mi nombre y correo solo se usarán para avisos del lanzamiento de Ellivia, y puedo pedir que me eliminen en cualquier momento.',
+      'Envíenme novedades sobre Ellivia. Mi nombre y correo solo se usarán para novedades de Ellivia, y puedo pedir que me eliminen en cualquier momento.',
     privacy: 'Política de privacidad',
     captchaLoad:
       'La verificación de seguridad no pudo cargar. Desactive los bloqueadores de contenido para esta página o pruebe con otro navegador.',
@@ -352,7 +377,7 @@ export const es: Strings = {
     hint: 'Unirse es gratis. Nunca suba facturas ni información médica aquí.',
     notConfigured: 'El formulario de la lista de espera aún no está listo. Vuelva pronto.',
     successTitle: (name: string) => `Ya está en la lista, ${name}.`,
-    successBefore: 'Enviaremos los avisos del lanzamiento de Ellivia a ',
+    successBefore: 'Enviaremos las novedades de Ellivia a ',
     successAfter: '. Si este correo ya estaba en la lista, nada cambia y no recibirá mensajes duplicados.',
     shareAsk: '¿Conoce a alguien a quien le podría servir Ellivia?',
     share: 'Compartir Ellivia',
@@ -360,12 +385,13 @@ export const es: Strings = {
     copied: 'Enlace copiado',
     copiedSr: 'Enlace copiado al portapapeles',
     shareText:
-      'Ellivia es una app gratuita para iOS (disponible pronto) que ayuda a las familias a explorar la asistencia financiera del hospital.',
+      'Ellivia es una app gratuita para iPhone que ayuda a las familias a explorar la asistencia financiera del hospital.',
     errors: {
       invalid_request: 'Algo en la solicitud no se veía bien. Actualice la página e inténtelo de nuevo.',
       invalid_email: 'Escriba un correo electrónico válido, como nombre@ejemplo.com.',
       invalid_name: 'Escriba su nombre usando solo letras.',
-      consent_required: 'Marque la casilla para confirmar que desea recibir avisos del lanzamiento.',
+      consent_required: 'Marque la casilla para confirmar que desea recibir novedades de Ellivia.',
+      heard_from_required: 'Elija cómo se enteró de Ellivia.',
       captcha_required: 'Complete la breve verificación de seguridad de abajo.',
       captcha_failed: 'La verificación de seguridad no se completó. Inténtelo de nuevo.',
       captcha_expired: 'La verificación de seguridad expiró. Complétela de nuevo.',

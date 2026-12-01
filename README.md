@@ -6,11 +6,9 @@ Ellivia is independent and not affiliated with RUSH University Medical Center.
 
 **App Store:** https://apps.apple.com/us/app/ellivia/id6835652113 (set as `APP_STORE_URL` in `src/config.ts`)
 
-> **Waitlist status:** Ellivia has launched, so the site no longer shows the waitlist form. Every call to
-> action links to the App Store instead. The waitlist backend (Edge Function, database, Turnstile) and the
-> `SignupForm` component are still in the repo with their tests, and existing signups stay in Supabase.
-> To show the form again, render `<SignupForm />` in `FinalCta` (`src/components/Sections.tsx`) and restore
-> the Cloudflare and Supabase entries in the Content-Security-Policy in `index.html`.
+> **Download or waitlist:** the last section of the home page has a switch between the App Store card and the
+> waitlist form. The form asks "Where did you hear about Ellivia?" (Friends or family, University class, Facebook
+> group, LinkedIn), saved in the `heard_from` column. Link straight to the form with `#waitlist`.
 
 **Live site:** https://ssheikh123.github.io/ElliviaWaitlist/
 
@@ -28,10 +26,10 @@ iPhone / browser
    Supabase Edge Function  join-waitlist   (verify_jwt = false; checks done in code)
      1. origin allowlist (CORS)          4. Turnstile Siteverify (server-side, secret key)
      2. publishable-key check            5. HMAC-hash the client IP
-     3. size / JSON / names / email /    6. rpc waitlist_join_v3() with SUPABASE_SECRET_KEYS
-        consent
+     3. size / JSON / names / email /    6. rpc waitlist_join_v4() with SUPABASE_SECRET_KEYS
+        heard_from / consent
           ▼
-   Postgres  public.waitlist_join_v3()  SECURITY DEFINER, executable by service_role only
+   Postgres  public.waitlist_join_v4()  SECURITY DEFINER, executable by service_role only
      • rate limits (10 / 10 min and 50 / day per connection, 1000 / hour globally)
      • INSERT … ON CONFLICT (email) DO NOTHING  → duplicates look identical to new signups
    Postgres  public.waitlist  RLS on, no policies, all API-role privileges revoked
@@ -131,18 +129,18 @@ TURNSTILE_LIVE=1 npx vitest run tests/functions/turnstile.test.ts
 ## Operating the waitlist
 
 * **View / export signups:** Supabase Dashboard → Table Editor → `waitlist` → Export to CSV.
-  Columns: `name`, `email`, `referral_source`, `created_at`, `consent_at`, `consent_version`.
+  Columns: `name`, `email`, `heard_from`, `referral_source`, `created_at`, `consent_at`, `consent_version`.
   Signups from before names were collected have a blank `name`; you can type it in directly in the Table Editor.
-* **Signups by source:**
+* **Where people heard about Ellivia:**
   ```sql
-  select coalesce(referral_source, '(none)') as source, count(*) from public.waitlist group by 1 order by 2 desc;
+  select coalesce(heard_from, '(not asked)') as heard_from, count(*) from public.waitlist group by 1 order by 2 desc;
   ```
+  Values: `friends_family`, `university_class`, `facebook_group`, `linkedin`. To add a choice, add it to
+  `HEARD_FROM_OPTIONS` in `supabase/functions/_shared/waitlist-rules.ts`, to `heardOptions` in `src/i18n/strings.ts`
+  (both languages), and to the `waitlist_heard_from_value` check and `waitlist_join_v4()` in a new migration.
 * **Delete someone on request:**
   ```sql
   delete from public.waitlist where email = lower(trim('person@example.com'));
   ```
-* **Referral links:** `https://ssheikh123.github.io/ElliviaWaitlist/?ref=instagram`
-  (also `legal-council`, `womens-board`, `qr-flyer`, `direct`). Unknown slugs are stored as `other`.
-  To add a new source, add it to `KNOWN_REFERRALS` in `supabase/functions/_shared/waitlist-rules.ts`
-  and redeploy both the site and the function.
+* **Referral links:** the site no longer records `?ref=` labels. Older signups may still have a `referral_source`.
 * If you change the consent wording, bump `CONSENT_VERSION` in the same file.

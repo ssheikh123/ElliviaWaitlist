@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { Check, CircleAlert, Copy, Loader2, Lock, Share2 } from 'lucide-react'
 import {
+  HEARD_FROM_OPTIONS,
+  isHeardFrom,
   isValidEmail,
   isValidName,
   normalizeEmail,
   normalizeName,
+  type HeardFrom,
 } from '../../supabase/functions/_shared/waitlist-rules.ts'
 import { submitWaitlist } from '../lib/waitlistApi.ts'
-import { getStoredReferral } from '../lib/referral.ts'
 import { config, isSignupConfigured, privacyHref } from '../config.ts'
 import { TurnstileWidget } from './TurnstileWidget.tsx'
 import { useLang, withLang } from '../i18n/lang.tsx'
@@ -18,6 +20,7 @@ type Field = 'name' | 'email'
 interface Errors {
   name?: string
   email?: string
+  heardFrom?: string
   consent?: string
   captcha?: string
   form?: string
@@ -35,12 +38,15 @@ export function SignupForm() {
     email: `${uid}-email`,
     consent: `${uid}-consent`,
     consentError: `${uid}-consent-error`,
+    heard: `${uid}-heard`,
+    heardError: `${uid}-heard-error`,
     captchaError: `${uid}-captcha-error`,
     hint: `${uid}-hint`,
     success: `${uid}-success`,
   }
 
   const [values, setValues] = useState<Record<Field, string>>({ name: '', email: '' })
+  const [heardFrom, setHeardFrom] = useState<HeardFrom | ''>('')
   const [consent, setConsent] = useState(false)
   const [token, setToken] = useState<string | null>(null)
   const [resetKey, setResetKey] = useState(0)
@@ -57,6 +63,7 @@ export function SignupForm() {
     email: useRef<HTMLInputElement>(null),
   }
   const consentRef = useRef<HTMLInputElement>(null)
+  const heardRef = useRef<HTMLInputElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
   const formAlertRef = useRef<HTMLDivElement>(null)
   /** Fields are disabled while submitting, so focus after a server error waits for the re-render. */
@@ -117,6 +124,7 @@ export function SignupForm() {
     else if (!isValidName(name)) next.name = ERROR_MESSAGES.invalid_name
     if (!email) next.email = t.form.emailRequired
     else if (!isValidEmail(email)) next.email = ERROR_MESSAGES.invalid_email
+    if (!isHeardFrom(heardFrom)) next.heardFrom = ERROR_MESSAGES.heard_from_required
     if (!consent) next.consent = ERROR_MESSAGES.consent_required
     // A load/challenge error is shown as-is; otherwise we simply wait for Turnstile.
     if (!token && errors.captcha) next.captcha = errors.captcha
@@ -124,6 +132,7 @@ export function SignupForm() {
     setErrors(next)
     const firstInvalid = (['name', 'email'] as const).find((f) => next[f])
     if (firstInvalid) return refs[firstInvalid].current?.focus()
+    if (next.heardFrom) return heardRef.current?.focus()
     if (next.consent) return consentRef.current?.focus()
     if (!token) {
       if (!next.captcha) {
@@ -138,9 +147,10 @@ export function SignupForm() {
     const result = await submitWaitlist({
       name,
       email,
+      heardFrom: heardFrom as HeardFrom,
       consent: true,
       turnstileToken: token,
-      referralSource: getStoredReferral(),
+      referralSource: null,
     })
     inFlight.current = false
 
@@ -159,6 +169,9 @@ export function SignupForm() {
     } else if (result.error === 'invalid_email') {
       setErrors({ email: message })
       focusAfterRender.current = refs.email.current
+    } else if (result.error === 'heard_from_required') {
+      setErrors({ heardFrom: message })
+      focusAfterRender.current = heardRef.current
     } else if (result.error === 'consent_required') {
       setErrors({ consent: message })
       focusAfterRender.current = consentRef.current
@@ -231,6 +244,41 @@ export function SignupForm() {
           onChange={(v) => update('email', v)}
         />
       </div>
+
+      <fieldset
+        className="mt-5"
+        aria-invalid={Boolean(errors.heardFrom)}
+        aria-describedby={errors.heardFrom ? ids.heardError : undefined}
+      >
+        <legend className="mb-2 block text-left text-[15px] font-semibold text-ink">{t.form.heardLabel}</legend>
+        <div className="grid grid-cols-2 gap-2.5">
+          {HEARD_FROM_OPTIONS.map((option, i) => (
+            <label
+              key={option}
+              className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl border bg-white px-3.5 py-2 text-left text-[15px] font-semibold leading-tight text-ink shadow-soft transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-baby/70 has-[:checked]:border-ink-2 has-[:checked]:bg-mint ${
+                errors.heardFrom ? 'border-danger' : 'border-line hover:border-baby-2'
+              } ${submitting ? 'pointer-events-none opacity-60' : ''}`}
+            >
+              <input
+                ref={i === 0 ? heardRef : undefined}
+                type="radio"
+                name={ids.heard}
+                value={option}
+                checked={heardFrom === option}
+                disabled={submitting}
+                required
+                onChange={() => {
+                  setHeardFrom(option)
+                  if (errors.heardFrom) setErrors((x) => ({ ...x, heardFrom: undefined }))
+                }}
+                className="size-4 shrink-0 cursor-pointer accent-ink"
+              />
+              <span>{t.form.heardOptions[option]}</span>
+            </label>
+          ))}
+        </div>
+        {errors.heardFrom && <FieldError id={ids.heardError}>{errors.heardFrom}</FieldError>}
+      </fieldset>
 
       <div className="mt-5 flex items-start gap-3">
         <input

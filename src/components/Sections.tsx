@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import {
   ArrowRight,
   BadgeCheck,
@@ -12,6 +12,7 @@ import {
   FileText,
   Gavel,
   ListChecks,
+  Mail,
   ScanLine,
   ShieldCheck,
   Signpost,
@@ -20,6 +21,7 @@ import {
 import { AppStoreIcon } from './Nav.tsx'
 import { LogoMark } from './Logo.tsx'
 import { HeroBill } from './HeroBill.tsx'
+import { SignupForm } from './SignupForm.tsx'
 import { Reveal, Words } from './Reveal.tsx'
 import { APP_STORE_URL, config, privacyHref } from '../config.ts'
 import { useLang, withLang } from '../i18n/lang.tsx'
@@ -368,11 +370,55 @@ function FaqItem({ q, children }: { q: string; children: ReactNode }) {
 
 /* ------------------------------------------------------------- Final CTA */
 
+type GetMode = 'download' | 'waitlist'
+
 export function FinalCta() {
   const { t } = useLang()
   const appStoreLabel = `${t.final.download}: Ellivia`
+  // #waitlist (from a link) opens the waitlist side straight away.
+  const [mode, setMode] = useState<GetMode>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#waitlist' ? 'waitlist' : 'download',
+  )
+  // The form (and its security check) only loads once someone opens the waitlist, then stays filled in.
+  const [formOpened, setFormOpened] = useState(mode === 'waitlist')
+  const tabs = useRef<Record<GetMode, HTMLButtonElement | null>>({ download: null, waitlist: null })
+  const ids = { download: 'get-tab-download', waitlist: 'get-tab-waitlist' } as const
+
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash === '#waitlist') {
+        setMode('waitlist')
+        setFormOpened(true)
+      }
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const choose = (next: GetMode, focus = false) => {
+    setMode(next)
+    if (next === 'waitlist') setFormOpened(true)
+    if (focus) tabs.current[next]?.focus()
+  }
+
+  const order: GetMode[] = ['download', 'waitlist']
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const i = order.indexOf(mode)
+    let next: GetMode | null = null
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') next = order[(i + 1) % 2]!
+    else if (e.key === 'Home') next = 'download'
+    else if (e.key === 'End') next = 'waitlist'
+    if (next) {
+      e.preventDefault()
+      choose(next, true)
+    }
+  }
+
+  const waitlist = mode === 'waitlist'
+
   return (
     <section id="get" aria-labelledby="final-title" className="px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28">
+      <span id="waitlist" aria-hidden="true" className="relative -top-24 block" />
       <Reveal variant="stamp" className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[40px] bg-mint px-5 py-16 sm:px-12 sm:py-20 lg:px-16">
         <div aria-hidden="true" className="sky-grid absolute inset-0 opacity-70" />
         {/* postmark */}
@@ -386,31 +432,95 @@ export function FinalCta() {
             {t.final.postmark[1]}
           </span>
         </div>
-        <div className="relative mx-auto grid max-w-xl items-center gap-10 text-center lg:max-w-none lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:text-left">
-          <div className="lg:pb-36">
-            <h2 id="final-title" className={`mx-auto max-w-[14ch] lg:mx-0 ${H2}`}>
-              {t.final.title}
+        <div className="relative mx-auto grid max-w-xl items-start gap-10 text-center lg:max-w-none lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:text-left">
+          <div className="lg:pb-36 lg:pt-16">
+            <h2 key={`t-${mode}`} id="final-title" className={`swap-in mx-auto max-w-[14ch] lg:mx-0 ${H2}`}>
+              {waitlist ? t.final.waitlistTitle : t.final.title}
             </h2>
-            <p className="mx-auto mt-6 max-w-md text-lg leading-[1.7] text-ink lg:mx-0">{t.final.body}</p>
+            <p key={`b-${mode}`} className="swap-in mx-auto mt-6 max-w-md text-lg leading-[1.7] text-ink lg:mx-0">
+              {waitlist ? t.final.waitlistBody : t.final.body}
+            </p>
           </div>
-          {/* A small App Store–style card for the app, with the download button. */}
-          <div className="mx-auto w-full max-w-md rounded-[32px] bg-paper p-7 text-left shadow-paper sm:p-9">
-            <div className="flex items-center gap-5">
-              <LogoMark className="size-24 shadow-soft" />
-              <div className="min-w-0">
-                <p className="font-display text-[34px] leading-none text-brand">Ellivia</p>
-                <p className="mt-2 text-[15px] font-semibold text-copy">{t.footer.tagline}</p>
-              </div>
-            </div>
-            <a
-              href={APP_STORE_URL}
-              rel="noopener noreferrer"
-              aria-label={appStoreLabel}
-              className="mt-7 flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-ink px-6 text-[19px] font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-ink-2 active:scale-[0.98]"
+
+          <div className="mx-auto w-full max-w-xl">
+            {/* Switch between the two ways to get Ellivia. A pill slides under the chosen side. */}
+            <div
+              role="tablist"
+              aria-label={t.final.switchLabel}
+              className="relative mx-auto grid w-full grid-cols-2 rounded-full bg-paper/80 p-1.5 shadow-soft ring-1 ring-ink/10 lg:mx-0"
             >
-              <AppStoreIcon className="size-7" />
-              {t.final.download}
-            </a>
+              <span
+                aria-hidden="true"
+                className={`switch-pill absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-ink shadow-soft ${
+                  waitlist ? 'translate-x-full' : 'translate-x-0'
+                }`}
+              />
+              {order.map((m) => {
+                const selected = mode === m
+                return (
+                  <button
+                    key={m}
+                    ref={(el) => {
+                      tabs.current[m] = el
+                    }}
+                    id={ids[m]}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`get-panel-${m}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => choose(m)}
+                    onKeyDown={onTabKey}
+                    className={`relative z-10 flex h-12 items-center justify-center gap-2 rounded-full px-3 text-[16px] font-bold transition-colors duration-300 sm:text-[17px] ${
+                      selected ? 'text-white' : 'text-ink hover:text-brand'
+                    }`}
+                  >
+                    {m === 'download' ? (
+                      <AppStoreIcon className="size-5 shrink-0" />
+                    ) : (
+                      <Mail className="size-5 shrink-0" aria-hidden="true" />
+                    )}
+                    {m === 'download' ? t.final.modeDownload : t.final.modeWaitlist}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* A small App Store–style card for the app, with the download button. */}
+            <div
+              id="get-panel-download"
+              role="tabpanel"
+              aria-labelledby={ids.download}
+              hidden={waitlist}
+              className="swap-panel mt-5 rounded-[32px] bg-paper p-7 text-left shadow-paper sm:p-9"
+            >
+              <div className="flex items-center gap-5">
+                <LogoMark className="size-24 shadow-soft" />
+                <div className="min-w-0">
+                  <p className="font-display text-[34px] leading-none text-brand">Ellivia</p>
+                  <p className="mt-2 text-[15px] font-semibold text-copy">{t.footer.tagline}</p>
+                </div>
+              </div>
+              <a
+                href={APP_STORE_URL}
+                rel="noopener noreferrer"
+                aria-label={appStoreLabel}
+                className="mt-7 flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-ink px-6 text-[19px] font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-ink-2 active:scale-[0.98]"
+              >
+                <AppStoreIcon className="size-7" />
+                {t.final.download}
+              </a>
+            </div>
+
+            <div
+              id="get-panel-waitlist"
+              role="tabpanel"
+              aria-labelledby={ids.waitlist}
+              hidden={!waitlist}
+              className="swap-panel mt-5 rounded-[32px] bg-paper p-6 text-left shadow-paper sm:p-8"
+            >
+              {formOpened && <SignupForm />}
+            </div>
           </div>
         </div>
       </Reveal>

@@ -33,6 +33,7 @@ function post(body: unknown, init: { origin?: string | null; apikey?: string | n
 const valid = {
   name: "  Jane   O'Brien-López ",
   email: '  Jane.Doe+ER@Example.COM ',
+  heardFrom: 'university_class',
   consent: true,
   turnstileToken: 'tok',
   referralSource: 'instagram',
@@ -48,6 +49,7 @@ describe('join-waitlist handler', () => {
     expect(deps.joinWaitlist).toHaveBeenCalledWith({
       email: 'jane.doe+er@example.com',
       name: "Jane O'Brien-López",
+      heardFrom: 'university_class',
       referralSource: 'instagram',
       consentVersion: CONSENT_VERSION,
       clientHash: expect.stringMatching(/^[a-f0-9]{64}$/),
@@ -186,6 +188,27 @@ describe('join-waitlist handler', () => {
     expect(await res.json()).toEqual({ ok: false, error: 'server_error' })
     expect(logError).toHaveBeenCalledWith('waitlist_insert_failed', { code: '23514' })
     expect(JSON.stringify(logError.mock.calls)).not.toMatch(/example\.com|203\.0\.113|tok|Jane|Brien/)
+  })
+
+  describe('where did you hear about Ellivia', () => {
+    it.each(['friends_family', 'university_class', 'facebook_group', 'linkedin'])('accepts %s', async (heardFrom) => {
+      const { deps, handle } = setup()
+      const res = await handle(post({ ...valid, heardFrom }))
+      expect(res.status).toBe(200)
+      expect(vi.mocked(deps.joinWaitlist).mock.calls[0]![0].heardFrom).toBe(heardFrom)
+    })
+
+    it.each([undefined, null, '', 'LinkedIn', 'instagram', 'other', 42, ['linkedin']])(
+      'rejects %j before the security check runs',
+      async (heardFrom) => {
+        const { deps, handle } = setup()
+        const res = await handle(post({ ...valid, heardFrom }))
+        expect(res.status).toBe(400)
+        expect(await res.json()).toEqual({ ok: false, error: 'heard_from_required' })
+        expect(deps.verifyTurnstile).not.toHaveBeenCalled()
+        expect(deps.joinWaitlist).not.toHaveBeenCalled()
+      },
+    )
   })
 
   describe('referral validation', () => {
