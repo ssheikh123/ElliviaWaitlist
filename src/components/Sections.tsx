@@ -454,7 +454,7 @@ export function FinalCta() {
             {waitlist && (
               <ul key="v2" className="mx-auto mt-7 grid max-w-md gap-3 text-left lg:mx-0">
                 {t.final.v2Features.map((f, i) => {
-                  const Icon = i === 0 ? LayoutGrid : CalendarClock
+                  const Icon = [LayoutGrid, CalendarClock, CircleCheck][i] ?? CircleCheck
                   return (
                     <li
                       key={f.title}

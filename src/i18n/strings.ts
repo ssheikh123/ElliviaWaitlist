@@ -145,6 +145,7 @@ export const en = {
     v2Features: [
       { title: 'Home screen widgets', body: 'Your next step and apply-by date, right on your home screen.' },
       { title: 'Personalized application timeline', body: 'A step-by-step plan built around your deadlines.' },
+      { title: 'Take care of your medical bill with confidence', body: 'Know exactly what’s left to do, and check off each step as you go.' },
     ],
   },
   form: {
@@ -357,6 +358,7 @@ export const es: Strings = {
     v2Features: [
       { title: 'Widgets en la pantalla de inicio', body: 'Su próximo paso y su fecha límite, directo en su pantalla de inicio.' },
       { title: 'Calendario de solicitud personalizado', body: 'Un plan paso a paso según sus fechas límite.' },
+      { title: 'Resuelva su factura médica con confianza', body: 'Sepa exactamente qué le falta y marque cada paso a medida que avanza.' },
     ],
   },
   form: {

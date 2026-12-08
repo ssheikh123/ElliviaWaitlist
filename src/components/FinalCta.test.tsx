@@ -29,6 +29,7 @@ describe('Version 2 waitlist / Version 1 download switch', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Be first to get Ellivia Version 2.')
     expect(screen.getByText('Home screen widgets')).toBeInTheDocument()
     expect(screen.getByText('Personalized application timeline')).toBeInTheDocument()
+    expect(screen.getByText('Take care of your medical bill with confidence')).toBeInTheDocument()
     expect(screen.getByRole('form', { name: 'Join the Ellivia waitlist' })).toBeVisible()
     expect(screen.getByRole('group', { name: 'Where did you hear about Ellivia?' })).toBeVisible()
     expect(screen.queryByRole('link', { name: /download on the app store/i })).not.toBeInTheDocument()
