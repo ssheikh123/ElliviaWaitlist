@@ -8,7 +8,7 @@ Ellivia is independent and not affiliated with RUSH University Medical Center.
 
 > **Version 2 waitlist or Version 1 download:** the last section of the home page opens on the Version 2 waitlist
 > (with the widgets and personalized timeline pitch) and switches to the Version 1 App Store card (`#download`). The
-> waitlist form. The form asks "Where did you hear about Ellivia?" (Friends or family, University class, Facebook
+> waitlist form asks "Where did you hear about Ellivia?" (Friends or family, University class, Facebook
 > group, LinkedIn), saved in the `heard_from` column. Link straight to the form with `#waitlist`.
 
 **Live site:** https://ssheikh123.github.io/ElliviaWaitlist/
