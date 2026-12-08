@@ -20,59 +20,57 @@ function renderCta(lang: 'en' | 'es' = 'en') {
   )
 }
 
-describe('download / waitlist switch', () => {
-  it('starts on the download card and loads no form until the waitlist is opened', () => {
+describe('Version 2 waitlist / Version 1 download switch', () => {
+  it('starts on the Version 2 waitlist, listed first, with what Version 2 adds', () => {
     renderCta()
-    expect(screen.getByRole('tab', { name: 'Download the app' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tab', { name: 'Join the waitlist' })).toHaveAttribute('aria-selected', 'false')
-    expect(screen.getByRole('link', { name: /download on the app store/i })).toBeVisible()
-    expect(screen.queryByRole('form')).not.toBeInTheDocument()
-    expect(screen.queryByTestId('turnstile')).not.toBeInTheDocument()
-  })
-
-  it('switches to the waitlist form with the “where did you hear” question, and back', async () => {
-    const user = userEvent.setup()
-    renderCta()
-    await user.click(screen.getByRole('tab', { name: 'Join the waitlist' }))
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Join the Ellivia waitlist.')
+    const tabs = screen.getAllByRole('tab')
+    expect(tabs.map((t) => t.textContent)).toEqual(['Version 2 waitlist', 'Download Version 1'])
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Be first to get Ellivia Version 2.')
+    expect(screen.getByText('Home screen widgets')).toBeInTheDocument()
+    expect(screen.getByText('Personalized application timeline')).toBeInTheDocument()
     expect(screen.getByRole('form', { name: 'Join the Ellivia waitlist' })).toBeVisible()
     expect(screen.getByRole('group', { name: 'Where did you hear about Ellivia?' })).toBeVisible()
     expect(screen.queryByRole('link', { name: /download on the app store/i })).not.toBeInTheDocument()
+  })
 
-    // What was typed survives switching away and back.
+  it('switches to the Version 1 download and back, keeping what was typed', async () => {
+    const user = userEvent.setup()
+    renderCta()
     await user.type(screen.getByLabelText('Name'), 'Jane')
-    await user.click(screen.getByRole('tab', { name: 'Download the app' }))
+    await user.click(screen.getByRole('tab', { name: 'Download Version 1' }))
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Version 1 is on the App Store now.')
     expect(screen.getByRole('link', { name: /download on the app store/i })).toBeVisible()
-    await user.click(screen.getByRole('tab', { name: 'Join the waitlist' }))
+    expect(screen.queryByText('Home screen widgets')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('tab', { name: 'Version 2 waitlist' }))
     expect(screen.getByLabelText('Name')).toHaveValue('Jane')
   })
 
   it('works from the keyboard with arrow keys', async () => {
     const user = userEvent.setup()
     renderCta()
-    screen.getByRole('tab', { name: 'Download the app' }).focus()
+    screen.getByRole('tab', { name: 'Version 2 waitlist' }).focus()
     await user.keyboard('{ArrowRight}')
-    const waitlist = screen.getByRole('tab', { name: 'Join the waitlist' })
-    expect(waitlist).toHaveFocus()
-    expect(waitlist).toHaveAttribute('aria-selected', 'true')
-    expect(waitlist).toHaveAttribute('tabindex', '0')
+    const download = screen.getByRole('tab', { name: 'Download Version 1' })
+    expect(download).toHaveFocus()
+    expect(download).toHaveAttribute('aria-selected', 'true')
+    expect(download).toHaveAttribute('tabindex', '0')
     await user.keyboard('{ArrowLeft}')
-    expect(screen.getByRole('tab', { name: 'Download the app' })).toHaveFocus()
+    expect(screen.getByRole('tab', { name: 'Version 2 waitlist' })).toHaveFocus()
   })
 
-  it('opens on the waitlist from a #waitlist link', () => {
-    window.history.replaceState(null, '', '/#waitlist')
+  it('opens on the download from a #download link', () => {
+    window.history.replaceState(null, '', '/#download')
     renderCta()
-    expect(screen.getByRole('tab', { name: 'Join the waitlist' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('form')).toBeVisible()
+    expect(screen.getByRole('tab', { name: 'Download Version 1' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('link', { name: /download on the app store/i })).toBeVisible()
   })
 
-  it('is translated into Spanish', async () => {
-    const user = userEvent.setup()
+  it('is translated into Spanish', () => {
     renderCta('es')
-    await user.click(screen.getByRole('tab', { name: 'Lista de espera' }))
+    expect(screen.getByRole('tab', { name: 'Lista versión 2' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tab', { name: 'Descargar versión 1' })).toBeInTheDocument()
+    expect(screen.getByText('Widgets en la pantalla de inicio')).toBeInTheDocument()
     expect(screen.getByRole('group', { name: '¿Cómo se enteró de Ellivia?' })).toBeVisible()
-    expect(screen.getByRole('radio', { name: 'Clase universitaria' })).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: 'Amigos o familia' })).toBeInTheDocument()
   })
 })

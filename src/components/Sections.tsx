@@ -5,14 +5,16 @@ import {
   BellRing,
   BookOpen,
   Building2,
+  CalendarClock,
   Check,
   ChevronDown,
   CircleCheck,
   CircleHelp,
   FileText,
   Gavel,
+  LayoutGrid,
   ListChecks,
-  Mail,
+  Sparkles,
   ScanLine,
   ShieldCheck,
   Signpost,
@@ -375,9 +377,9 @@ type GetMode = 'download' | 'waitlist'
 export function FinalCta() {
   const { t } = useLang()
   const appStoreLabel = `${t.final.download}: Ellivia`
-  // #waitlist (from a link) opens the waitlist side straight away.
+  // The Version 2 waitlist is shown first; #download (from a link) opens the Version 1 download instead.
   const [mode, setMode] = useState<GetMode>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#waitlist' ? 'waitlist' : 'download',
+    typeof window !== 'undefined' && window.location.hash === '#download' ? 'download' : 'waitlist',
   )
   // The form (and its security check) only loads once someone opens the waitlist, then stays filled in.
   const [formOpened, setFormOpened] = useState(mode === 'waitlist')
@@ -389,6 +391,8 @@ export function FinalCta() {
       if (window.location.hash === '#waitlist') {
         setMode('waitlist')
         setFormOpened(true)
+      } else if (window.location.hash === '#download') {
+        setMode('download')
       }
     }
     window.addEventListener('hashchange', onHash)
@@ -401,13 +405,13 @@ export function FinalCta() {
     if (focus) tabs.current[next]?.focus()
   }
 
-  const order: GetMode[] = ['download', 'waitlist']
+  const order: GetMode[] = ['waitlist', 'download']
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     const i = order.indexOf(mode)
     let next: GetMode | null = null
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') next = order[(i + 1) % 2]!
-    else if (e.key === 'Home') next = 'download'
-    else if (e.key === 'End') next = 'waitlist'
+    else if (e.key === 'Home') next = 'waitlist'
+    else if (e.key === 'End') next = 'download'
     if (next) {
       e.preventDefault()
       choose(next, true)
@@ -419,6 +423,7 @@ export function FinalCta() {
   return (
     <section id="get" aria-labelledby="final-title" className="px-5 sm:px-8 lg:px-12 pb-20 sm:pb-28">
       <span id="waitlist" aria-hidden="true" className="relative -top-24 block" />
+      <span id="download" aria-hidden="true" className="relative -top-24 block" />
       <Reveal variant="stamp" className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[40px] bg-mint px-5 py-16 sm:px-12 sm:py-20 lg:px-16">
         <div aria-hidden="true" className="sky-grid absolute inset-0 opacity-70" />
         {/* postmark */}
@@ -433,13 +438,41 @@ export function FinalCta() {
           </span>
         </div>
         <div className="relative mx-auto grid max-w-xl items-start gap-10 text-center lg:max-w-none lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:text-left">
-          <div className="lg:pb-36 lg:pt-16">
+          <div className="lg:pb-36 lg:pt-10">
+            {waitlist && (
+              <p key="kicker" className="swap-in mb-4 inline-flex items-center gap-2 rounded-full bg-paper/80 px-3.5 py-1.5 text-[14px] font-bold text-brand ring-1 ring-ink/10">
+                <Sparkles className="size-4" aria-hidden="true" />
+                {t.final.waitlistKicker}
+              </p>
+            )}
             <h2 key={`t-${mode}`} id="final-title" className={`swap-in mx-auto max-w-[14ch] lg:mx-0 ${H2}`}>
               {waitlist ? t.final.waitlistTitle : t.final.title}
             </h2>
             <p key={`b-${mode}`} className="swap-in mx-auto mt-6 max-w-md text-lg leading-[1.7] text-ink lg:mx-0">
               {waitlist ? t.final.waitlistBody : t.final.body}
             </p>
+            {waitlist && (
+              <ul key="v2" className="mx-auto mt-7 grid max-w-md gap-3 text-left lg:mx-0">
+                {t.final.v2Features.map((f, i) => {
+                  const Icon = i === 0 ? LayoutGrid : CalendarClock
+                  return (
+                    <li
+                      key={f.title}
+                      className="swap-in flex items-start gap-3.5 rounded-2xl bg-paper/75 p-4 ring-1 ring-ink/10"
+                      style={{ animationDelay: `${120 + i * 110}ms` }}
+                    >
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-mint-2 text-ink" aria-hidden="true">
+                        <Icon className="size-5" />
+                      </span>
+                      <span>
+                        <span className="block text-[17px] font-bold text-ink">{f.title}</span>
+                        <span className="mt-0.5 block text-[15px] leading-snug text-copy">{f.body}</span>
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
           </div>
 
           <div className="mx-auto w-full max-w-xl">
@@ -452,7 +485,7 @@ export function FinalCta() {
               <span
                 aria-hidden="true"
                 className={`switch-pill absolute inset-y-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-ink shadow-soft ${
-                  waitlist ? 'translate-x-full' : 'translate-x-0'
+                  waitlist ? 'translate-x-0' : 'translate-x-full'
                 }`}
               />
               {order.map((m) => {
@@ -478,7 +511,7 @@ export function FinalCta() {
                     {m === 'download' ? (
                       <AppStoreIcon className="size-5 shrink-0" />
                     ) : (
-                      <Mail className="size-5 shrink-0" aria-hidden="true" />
+                      <Sparkles className="size-5 shrink-0" aria-hidden="true" />
                     )}
                     {m === 'download' ? t.final.modeDownload : t.final.modeWaitlist}
                   </button>
@@ -486,7 +519,17 @@ export function FinalCta() {
               })}
             </div>
 
-            {/* A small App Store–style card for the app, with the download button. */}
+            <div
+              id="get-panel-waitlist"
+              role="tabpanel"
+              aria-labelledby={ids.waitlist}
+              hidden={!waitlist}
+              className="swap-panel mt-5 rounded-[32px] bg-paper p-6 text-left shadow-paper sm:p-8"
+            >
+              {formOpened && <SignupForm />}
+            </div>
+
+            {/* A small App Store–style card for Version 1, with the download button. */}
             <div
               id="get-panel-download"
               role="tabpanel"
@@ -512,15 +555,6 @@ export function FinalCta() {
               </a>
             </div>
 
-            <div
-              id="get-panel-waitlist"
-              role="tabpanel"
-              aria-labelledby={ids.waitlist}
-              hidden={!waitlist}
-              className="swap-panel mt-5 rounded-[32px] bg-paper p-6 text-left shadow-paper sm:p-8"
-            >
-              {formOpened && <SignupForm />}
-            </div>
           </div>
         </div>
       </Reveal>

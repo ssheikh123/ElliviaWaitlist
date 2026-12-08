@@ -6,7 +6,8 @@ Ellivia is independent and not affiliated with RUSH University Medical Center.
 
 **App Store:** https://apps.apple.com/us/app/ellivia/id6835652113 (set as `APP_STORE_URL` in `src/config.ts`)
 
-> **Download or waitlist:** the last section of the home page has a switch between the App Store card and the
+> **Version 2 waitlist or Version 1 download:** the last section of the home page opens on the Version 2 waitlist
+> (with the widgets and personalized timeline pitch) and switches to the Version 1 App Store card (`#download`). The
 > waitlist form. The form asks "Where did you hear about Ellivia?" (Friends or family, University class, Facebook
 > group, LinkedIn), saved in the `heard_from` column. Link straight to the form with `#waitlist`.
 
