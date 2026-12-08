@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import {
+  ArrowDown,
   ArrowRight,
   BadgeCheck,
   BellRing,
@@ -95,13 +96,12 @@ function JoinCta() {
     <div className="mt-10">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
         <a
-          href={APP_STORE_URL}
-          rel="noopener noreferrer"
+          href="#get"
           className="group inline-flex h-16 items-center gap-4 rounded-full bg-mint-2 pl-7 pr-2 text-[20px] font-bold text-ink shadow-paper ring-1 ring-ink/10 transition hover:-translate-y-0.5 hover:bg-mint-3 active:scale-[0.98]"
         >
           {t.hero.cta}
-          <span className="grid size-12 place-items-center rounded-full bg-ink text-white transition group-hover:translate-x-0.5">
-            <ArrowRight className="size-5" aria-hidden="true" />
+          <span className="grid size-12 place-items-center rounded-full bg-ink text-white transition group-hover:translate-y-0.5">
+            <ArrowDown className="size-5" aria-hidden="true" />
           </span>
         </a>
         <p className="-rotate-2 font-hand text-[26px] leading-none text-ink-2">{t.hero.hand}</p>

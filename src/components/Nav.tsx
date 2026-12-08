@@ -132,8 +132,8 @@ export function Nav() {
             <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
           </button>
           <a
-            href={APP_STORE_URL}
-            rel="noopener noreferrer"
+            href="#get"
+            onClick={() => setOpen(false)}
             className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-4 text-[15px] font-bold text-white transition hover:bg-ink-2 active:scale-[0.98] sm:h-12 sm:px-5 sm:text-[16px]"
           >
             <span className="sm:hidden">{t.nav.joinShort}</span>
