@@ -10,6 +10,7 @@ import {
   type HeardFrom,
 } from '../../supabase/functions/_shared/waitlist-rules.ts'
 import { submitWaitlist } from '../lib/waitlistApi.ts'
+import { WAITLIST_JOINED_EVENT } from '../lib/siteCounts.ts'
 import { config, isSignupConfigured, privacyHref } from '../config.ts'
 import { TurnstileWidget } from './TurnstileWidget.tsx'
 import { useLang, withLang } from '../i18n/lang.tsx'
@@ -156,6 +157,7 @@ export function SignupForm() {
 
     if (result.ok) {
       setStatus('success')
+      window.dispatchEvent(new Event(WAITLIST_JOINED_EVENT))
       return
     }
 

@@ -148,6 +148,11 @@ export const en = {
       { title: 'Take care of your medical bill with confidence', body: 'Know exactly what’s left to do, and check off each step as you go.' },
     ],
   },
+  counts: {
+    waitlist: 'people on the Version 2 waitlist',
+    downloads: 'first-time downloads of Version 1',
+    live: 'Live',
+  },
   form: {
     label: 'Join the Ellivia waitlist',
     name: 'Name',
@@ -360,6 +365,11 @@ export const es: Strings = {
       { title: 'Calendario de solicitud personalizado', body: 'Un plan paso a paso según sus fechas límite.' },
       { title: 'Resuelva su factura médica con confianza', body: 'Sepa exactamente qué le falta y marque cada paso a medida que avanza.' },
     ],
+  },
+  counts: {
+    waitlist: 'personas en la lista de espera de la versión 2',
+    downloads: 'descargas por primera vez de la versión 1',
+    live: 'En vivo',
   },
   form: {
     label: 'Unirse a la lista de espera de Ellivia',

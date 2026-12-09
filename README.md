@@ -139,6 +139,13 @@ TURNSTILE_LIVE=1 npx vitest run tests/functions/turnstile.test.ts
   Values: `friends_family`, `university_class`, `facebook_group`, `linkedin`. To add a choice, add it to
   `HEARD_FROM_OPTIONS` in `supabase/functions/_shared/waitlist-rules.ts`, to `heardOptions` in `src/i18n/strings.ts`
   (both languages), and to the `waitlist_heard_from_value` check and `waitlist_join_v4()` in a new migration.
+* **Website counters:** the final section shows the live waitlist total and the Version 1 download count, both
+  from `public.site_counts()` (numbers only). Downloads are typed in by hand. In the Supabase Table Editor, open
+  `site_stats` and change the `app_downloads` value, or run:
+  ```sql
+  update public.site_stats set value = 20 where key = 'app_downloads';
+  ```
+  The site picks it up on the next page load; no redeploy needed.
 * **Delete someone on request:**
   ```sql
   delete from public.waitlist where email = lower(trim('person@example.com'));

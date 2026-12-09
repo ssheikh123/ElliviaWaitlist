@@ -3,7 +3,7 @@ import { homeHref, privacyHref } from '../config.ts'
 import { withLang } from '../i18n/lang.tsx'
 import { B, Contact, L, Part, PUBLIC_URL, Section } from './parts.tsx'
 
-export const PRIVACY_LAST_UPDATED_ES = '30 de noviembre de 2026'
+export const PRIVACY_LAST_UPDATED_ES = '9 de diciembre de 2026'
 
 export function PolicyEs() {
   return (
@@ -397,6 +397,11 @@ export function PolicyEs() {
               <B>Ejemplo de ahorro.</B> El ejemplo de nuestra página de inicio, donde puede elegir el tamaño del hogar y
               un rango de ingresos, funciona completamente en su navegador. Sus elecciones ahí nunca se guardan ni se
               nos envían.
+            </li>
+            <li>
+              <B>Contadores.</B> La página de inicio le pide a nuestra base de datos dos totales: cuántas personas
+              están en la lista de espera y cuántas veces se ha descargado la versión 1. Esta solicitud no envía nada
+              sobre usted, y solo regresan los dos números.
             </li>
             <li>
               <B>Idioma.</B> Si cambia entre inglés y español, su elección se guarda solo en la dirección de la página

@@ -25,6 +25,7 @@ import { AppStoreIcon } from './Nav.tsx'
 import { LogoMark } from './Logo.tsx'
 import { HeroBill } from './HeroBill.tsx'
 import { SignupForm } from './SignupForm.tsx'
+import { SiteCounters } from './SiteCounters.tsx'
 import { Reveal, Words } from './Reveal.tsx'
 import { APP_STORE_URL, config, privacyHref } from '../config.ts'
 import { useLang, withLang } from '../i18n/lang.tsx'
@@ -429,7 +430,7 @@ export function FinalCta() {
         {/* postmark */}
         <div
           aria-hidden="true"
-          className="postmark absolute right-6 top-6 hidden size-28 rotate-12 lg:bottom-14 lg:left-16 lg:right-auto lg:top-auto lg:size-32 place-items-center rounded-full border-[3px] border-dashed border-ink/35 text-center sm:grid"
+          className="postmark absolute right-6 top-6 hidden size-28 rotate-12 lg:bottom-14 lg:left-16 lg:right-auto lg:top-auto lg:size-32 place-items-center rounded-full border-[3px] border-dashed border-ink/35 text-center lg:grid"
         >
           <span className="text-[13px] font-bold leading-tight text-ink/70">
             {t.final.postmark[0]}
@@ -437,6 +438,7 @@ export function FinalCta() {
             {t.final.postmark[1]}
           </span>
         </div>
+        <SiteCounters />
         <div className="relative mx-auto grid max-w-xl items-start gap-10 text-center lg:max-w-none lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:text-left">
           <div className="lg:pb-36 lg:pt-10">
             {waitlist && (

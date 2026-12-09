@@ -3,7 +3,7 @@
 import { homeHref, privacyHref } from '../config.ts'
 import { B, Contact, L, Part, PUBLIC_URL, Section } from './parts.tsx'
 
-export const PRIVACY_LAST_UPDATED_EN = 'November 30, 2026'
+export const PRIVACY_LAST_UPDATED_EN = 'December 9, 2026'
 
 export function PolicyEn() {
   return (
@@ -379,6 +379,11 @@ export function PolicyEn() {
             <li>
               <B>Savings example.</B> The example on our home page, where you can pick a household size and income
               range, runs entirely in your browser. Your choices there are never saved or sent to us.
+            </li>
+            <li>
+              <B>Counters.</B> The home page asks our database for two totals: how many people are on the waitlist
+              and how many times Version 1 has been downloaded. This request sends nothing about you, and only the
+              two numbers come back.
             </li>
             <li>
               <B>Language.</B> If you switch between English and Spanish, your choice is kept only in the page address
