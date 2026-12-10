@@ -33,7 +33,7 @@ export function PolicyEn() {
           </li>
           <li>
             The app keeps only a small record on your phone: when you checked, the result, your apply-by date, which
-            Rush hospital to contact, and the documents you picked on your checklist.
+            Rush hospital to contact, and the documents you picked on your checklist and when.
           </li>
           <li>Bill photos and files are read on your phone and then thrown away. They are never saved.</li>
           <li>
@@ -225,8 +225,27 @@ export function PolicyEn() {
           </ul>
           <p>
             <B>For your document checklist, the app saves:</B> which items you picked, such as “Driver’s License” or
-            “Copies of two most recent pay stubs”. Some of these picks can say something about your situation, so
-            they are protected in the same way as your results. The app does not save the documents themselves.
+            “Copies of two most recent pay stubs”, and the day you first checked off each kind of document, so your
+            plan can show which steps you finished and when. Some of these picks can say something about your
+            situation, so they are protected in the same way as your results. The app does not save the documents
+            themselves.
+          </p>
+          <p>
+            <B>For your plan, the app saves:</B> the date you chose to submit your application by, and the day you
+            chose it.
+          </p>
+          <p>
+            <B>If you add an Ellivia widget, the app also saves:</B> your submit-by date, the date you checked your
+            bill, the day your plan started, the dates of your plan’s steps, and the day you finished each step
+            (checked off all its documents), in a second small file the widgets can read. No documents, results or
+            amounts go in it. If you turn on <B>Show document names on widget</B> on your checklist, it also saves the
+            kinds of documents each step is for, like “Income” or “Residency”, and the large calendar widget shows
+            them, so anyone who sees your Home Screen can see them. That switch is off unless you turn it on, and the
+            app keeps your choice in its settings on this phone. If you tap the calendar widget’s arrows to see
+            another month, it also saves which month you picked and the day you picked it, so the calendar goes back
+            to the current month the next day. So the widgets can show your plan, these files can be read once
+            you’ve unlocked your iPhone after a restart. They aren’t backed up. The app erases them the next time you
+            open Ellivia after removing the widgets, or when you delete all your data.
           </p>
           <p>
             <B>For the app tutorial, the app saves:</B> the version number of the app when you last finished or
@@ -246,8 +265,8 @@ export function PolicyEn() {
               result or scan screen, or after 10 minutes in the background.
             </li>
             <li>
-              Saved checks and checklist picks stay on your iPhone until you delete them, delete all your data, or
-              delete the app.
+              Saved checks, checklist picks and your plan stay on your iPhone until you delete them, delete all your
+              data, or delete the app.
             </li>
           </ul>
         </Section>
@@ -256,7 +275,8 @@ export function PolicyEn() {
           <ul>
             <li>
               <B>Locked when your phone is locked.</B> Your saved record is kept in a single file with iOS’s strongest
-              file protection, so it can’t be read while your iPhone is locked.
+              file protection, so it can’t be read while your iPhone is locked. The widgets’ small files (see above)
+              are the one exception.
             </li>
             <li>
               <B>Not backed up.</B> That file is excluded from iCloud and computer backups. This means it never leaves
@@ -350,8 +370,9 @@ export function PolicyEn() {
             </li>
             <li>
               <B>Delete everything:</B> go to Settings, then “Your data”, and tap <B>Delete all my data</B>. This
-              erases every saved result, your apply-by date, your checklist picks and the app’s data file. It also
-              removes any Ellivia notifications. This can’t be undone.
+              erases every saved result, your apply-by date, your checklist picks, your plan, the app’s data file and
+              the widgets’ files, and turns document names on the widget back off. It also removes any Ellivia
+              notifications. This can’t be undone.
             </li>
             <li>
               <B>Delete the app:</B> deleting Ellivia from your iPhone removes everything it stored.
@@ -440,7 +461,8 @@ export function PolicyEn() {
             </li>
             <li>
               <B>Rate limiting.</B> To prevent abuse, our signup service stores a one-way, keyed hash of your IP
-              address with a timestamp. We don’t store your IP address itself in our database.
+              address with a timestamp. We don’t store your IP address itself in our database, and these hashes are
+              deleted automatically after about 24 hours.
             </li>
           </ul>
         </Section>
@@ -481,7 +503,7 @@ export function PolicyEn() {
         <Section title="How long we keep waitlist information">
           <p>
             We keep your waitlist information until we stop sending Ellivia updates, or until you ask us to delete it,
-            whichever comes first.
+            whichever comes first. IP address hashes used for rate limiting are deleted after about 24 hours.
           </p>
         </Section>
 
@@ -516,6 +538,15 @@ export function PolicyEn() {
             </li>
           </ul>
           <p>We do not sell or share personal information, and we do not use it for targeted advertising.</p>
+        </Section>
+
+        <Section title="Children">
+          <p>
+            Ellivia is meant for adults dealing with a hospital bill. The app and the website are not directed to
+            children under 13, and we do not knowingly collect personal information from children under 13. If you
+            believe a child has joined the waitlist, email us and we will delete their information. A parent or
+            guardian may use Ellivia on behalf of their household.
+          </p>
         </Section>
 
         <Section title="Changes to this policy">

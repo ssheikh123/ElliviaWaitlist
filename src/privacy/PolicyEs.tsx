@@ -41,7 +41,7 @@ export function PolicyEs() {
           <li>
             La app guarda solo un pequeño registro en su teléfono: cuándo hizo la verificación, el resultado, su fecha
             límite para presentar la solicitud, a qué hospital de Rush contactar y los documentos que eligió en su
-            lista.
+            lista y cuándo los marcó.
           </li>
           <li>Las fotos y los archivos de facturas se leen en su teléfono y luego se descartan. Nunca se guardan.</li>
           <li>
@@ -236,8 +236,28 @@ export function PolicyEs() {
           </ul>
           <p>
             <B>Para su lista de documentos, la app guarda:</B> qué elementos eligió, como “Licencia de conducir” o
-            “Copias de los dos talones de pago más recientes”. Algunas de estas elecciones pueden decir algo sobre su
-            situación, así que se protegen de la misma manera que sus resultados. La app no guarda los documentos.
+            “Copias de los dos talones de pago más recientes”, y el día en que marcó por primera vez cada tipo de
+            documento, para que su plan pueda mostrar qué pasos terminó y cuándo. Algunas de estas elecciones pueden
+            decir algo sobre su situación, así que se protegen de la misma manera que sus resultados. La app no guarda
+            los documentos.
+          </p>
+          <p>
+            <B>Para su plan, la app guarda:</B> la fecha que eligió para enviar su solicitud y el día en que la eligió.
+          </p>
+          <p>
+            <B>Si agrega un widget de Ellivia, la app también guarda:</B> la fecha en que planea enviar su solicitud,
+            la fecha en que verificó su factura, el día en que empezó su plan, las fechas de los pasos de su plan y el
+            día en que terminó cada paso (cuando marcó todos sus documentos), en un segundo archivo pequeño que los
+            widgets pueden leer. No incluye documentos, resultados ni montos. Si activa{' '}
+            <B>Mostrar nombres de documentos en el widget</B> en su lista de documentos, también guarda los tipos de
+            documentos de cada paso, como “Ingresos” o “Residencia”, y el widget de calendario grande los muestra, así
+            que cualquier persona que vea su pantalla de inicio puede verlos. Esa opción está desactivada a menos que
+            usted la active, y la app guarda su elección en su configuración en este teléfono. Si toca las flechas del
+            widget de calendario para ver otro mes, también guarda qué mes eligió y el día en que lo eligió, para que
+            el calendario vuelva al mes actual al día siguiente. Para que los widgets puedan mostrar su plan, estos
+            archivos se pueden leer una vez que haya desbloqueado su iPhone después de reiniciarlo. No se incluyen en
+            las copias de seguridad. La app los borra la próxima vez que abra Ellivia después de quitar los widgets, o
+            cuando borre todos sus datos.
           </p>
           <p>
             <B>Para el tutorial de la app, la app guarda:</B> el número de versión de la app cuando terminó u omitió el
@@ -258,8 +278,8 @@ export function PolicyEs() {
               cuando sale de la pantalla de resultados o de escaneo, o después de 10 minutos en segundo plano.
             </li>
             <li>
-              Las verificaciones guardadas y las elecciones de la lista de documentos permanecen en su iPhone hasta que
-              usted las borre, borre todos sus datos o elimine la app.
+              Las verificaciones guardadas, las elecciones de la lista de documentos y su plan permanecen en su iPhone
+              hasta que usted los borre, borre todos sus datos o elimine la app.
             </li>
           </ul>
         </Section>
@@ -269,7 +289,7 @@ export function PolicyEs() {
             <li>
               <B>Bloqueada cuando su teléfono está bloqueado.</B> Su registro guardado se mantiene en un solo archivo
               con la protección de archivos más fuerte de iOS, así que no se puede leer mientras su iPhone está
-              bloqueado.
+              bloqueado. Los pequeños archivos de los widgets (vea arriba) son la única excepción.
             </li>
             <li>
               <B>Sin copias de seguridad.</B> Ese archivo se excluye de las copias de seguridad de iCloud y de la
@@ -367,8 +387,9 @@ export function PolicyEs() {
             </li>
             <li>
               <B>Borrar todo:</B> vaya a Configuración, luego a “Sus datos”, y toque <B>Borrar todos mis datos</B>.
-              Esto borra todos los resultados guardados, su fecha límite, sus elecciones de la lista de documentos y el
-              archivo de datos de la app. También elimina cualquier notificación de Ellivia. Esto no se puede deshacer.
+              Esto borra todos los resultados guardados, su fecha límite, sus elecciones de la lista de documentos, su
+              plan, el archivo de datos de la app y los archivos de los widgets, y vuelve a desactivar los nombres de
+              documentos en el widget. También elimina cualquier notificación de Ellivia. Esto no se puede deshacer.
             </li>
             <li>
               <B>Eliminar la app:</B> al eliminar Ellivia de su iPhone se borra todo lo que guardó.
@@ -459,7 +480,8 @@ export function PolicyEs() {
             </li>
             <li>
               <B>Límite de intentos.</B> Para evitar abusos, nuestro servicio de registro guarda un hash unidireccional y
-              con clave de su dirección IP junto con la hora. No guardamos su dirección IP en sí en nuestra base de datos.
+              con clave de su dirección IP junto con la hora. No guardamos su dirección IP en sí en nuestra base de datos,
+              y estos hashes se borran automáticamente después de unas 24 horas.
             </li>
           </ul>
         </Section>
@@ -504,7 +526,8 @@ export function PolicyEs() {
         <Section title="Cuánto tiempo guardamos la información de la lista de espera">
           <p>
             Guardamos la información de la lista de espera hasta que dejemos de enviar novedades de Ellivia, o hasta que
-            nos pida borrarla, lo que ocurra primero.
+            nos pida borrarla, lo que ocurra primero. Los hashes de direcciones IP que se usan para limitar los
+            intentos se borran después de unas 24 horas.
           </p>
         </Section>
 
@@ -540,6 +563,15 @@ export function PolicyEs() {
             </li>
           </ul>
           <p>No vendemos ni compartimos información personal, y no la usamos para publicidad dirigida.</p>
+        </Section>
+
+        <Section title="Niños">
+          <p>
+            Ellivia está pensada para personas adultas que tienen una factura del hospital. La app y el sitio web no
+            están dirigidos a menores de 13 años, y no recopilamos a sabiendas información personal de menores de 13
+            años. Si cree que un menor se unió a la lista de espera, escríbanos y borraremos su información. Un padre,
+            una madre o un tutor puede usar Ellivia en nombre de su hogar.
+          </p>
         </Section>
 
         <Section title="Cambios a esta política">
